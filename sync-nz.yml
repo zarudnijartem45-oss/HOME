@@ -1,0 +1,43 @@
+name: Sync NZ.UA Homework
+
+on:
+  schedule:
+    # Кожного буднього ранку (Пн–Пт) о 09:00 за київським часом (07:00 UTC взимку)
+    - cron: '0 7 * * 1-5'
+  workflow_dispatch: # Можна запускати вручну кнопкою "Run workflow"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Fetch homework from nz.ua
+        env:
+          NZ_LOGIN: ${{ secrets.NZ_LOGIN }}
+          NZ_PASSWORD: ${{ secrets.NZ_PASSWORD }}
+        run: python scripts/sync_nz.py
+
+      - name: Commit updated homework.json
+        run: |
+          git config user.name "NZ Homework Bot"
+          git config user.email "bot@users.noreply.github.com"
+          if ! git diff --quiet homework.json; then
+            git add homework.json
+            git commit -m "chore: morning homework sync from nz.ua"
+            git push
+          else
+            echo "No homework changes."
+          fi

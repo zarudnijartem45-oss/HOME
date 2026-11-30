@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Розклад уроків та підручники • 10-Б клас (2026–2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #f5f0e6;
+      --bg-surface: #fffdf8;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #ffffff;
+      --bg-elevated: #ede6d6;
+      --border-subtle: rgba(92, 74, 52, 0.14);
+      --border-strong: rgba(92, 74, 52, 0.28);
+      --text-primary: #241e18;
+      --text-secondary: #5c5346;
+      --text-muted: #8a7f70;
+      --accent-primary: #2d5a47;
+      --accent-primary-hover: #224637;
+      --accent-soft: rgba(45, 90, 71, 0.11);
+      --accent-border: rgba(45, 90, 71, 0.28);
+      --accent-ink: #2c4a6e;
+      --accent-ink-soft: rgba(44, 74, 110, 0.10);
+      --accent-ink-border: rgba(44, 74, 110, 0.26);
+      --accent-ochre: #9c6615;
+      --accent-ochre-soft: rgba(180, 122, 24, 0.12);
+      --accent-ochre-border: rgba(180, 122, 24, 0.30);
+      --accent-rust: #b44c37;
+      --accent-rust-soft: rgba(180, 76, 55, 0.11);
+      --accent-plum: #6d4c7d;
+      --accent-plum-soft: rgba(109, 76, 125, 0.12);
+      --table-header: #efe8da;
+      --today-bg: rgba(45, 90, 71, 0.055);
+      --today-border: rgba(45, 90, 71, 0.42);
+      --grid-line: rgba(120, 102, 78, 0.085);
+      --shadow-card: 0 4px 16px rgba(58, 44, 24, 0.06), 0 1px 2px rgba(58, 44, 24, 0.04);
+      --shadow-hover: 0 10px 24px -8px rgba(58, 44, 24, 0.14);
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #1a211d;
+      --bg-surface: #212b26;
+      --bg-card: #242e29;
+      --bg-card-hover: #2c3832;
+      --bg-elevated: #1c2520;
+      --border-subtle: rgba(226, 214, 193, 0.12);
+      --border-strong: rgba(226, 214, 193, 0.26);
+      --text-primary: #efe9dc;
+      --text-secondary: #b7afa0;
+      --text-muted: #867f72;
+      --accent-primary: #529b7a;
+      --accent-primary-hover: #63ae8c;
+      --accent-soft: rgba(82, 155, 122, 0.16);
+      --accent-border: rgba(82, 155, 122, 0.36);
+      --accent-ink: #7da6d4;
+      --accent-ink-soft: rgba(125, 166, 212, 0.14);
+      --accent-ink-border: rgba(125, 166, 212, 0.30);
+      --accent-ochre: #dfa44d;
+      --accent-ochre-soft: rgba(223, 164, 77, 0.14);
+      --accent-ochre-border: rgba(223, 164, 77, 0.30);
+      --accent-rust: #d87a65;
+      --accent-rust-soft: rgba(216, 122, 101, 0.14);
+      --accent-plum: #b392c4;
+      --accent-plum-soft: rgba(179, 146, 196, 0.15);
+      --table-header: #1e2823;
+      --today-bg: rgba(82, 155, 122, 0.09);
+      --today-border: rgba(82, 155, 122, 0.48);
+      --grid-line: rgba(226, 214, 193, 0.045);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 12px 28px -8px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, a, input {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-acad {
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Academic Paper Surface (GPU-friendly: zero backdrop-filter lag) */
+    .glass-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .table-scroll-wrap {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    /* Academic Hero Top Accent Bar */
+    .hero-diary {
+      position: relative;
+    }
+    .hero-diary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-ochre) 55%, var(--accent-ink) 100%);
+      opacity: 0.85;
+    }
+
+    .lesson-card {
+      position: relative;
+      contain: layout style;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      box-shadow: 0 2px 6px rgba(58, 44, 24, 0.04);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  opacity 0.22s ease;
+      overflow: hidden;
+    }
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .lesson-card.is-live {
+      border-color: var(--accent-primary) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-hover);
+    }
+
+    .lesson-card.dimmed {
+      opacity: 0.26;
+      filter: grayscale(0.35);
+      transform: scale(0.985);
+    }
+
+    .lesson-card.highlighted {
+      border-color: var(--accent-primary) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft), 0 6px 18px rgba(45, 90, 71, 0.14);
+    }
+
+    /* Stagger Entrance */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-enter {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Segmented Main Tab Pill (Forest Chalkboard Green) */
+    .segmented-wrap {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+    .segmented-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 9px;
+      background: var(--accent-primary);
+      box-shadow: 0 2px 8px rgba(45, 90, 71, 0.24);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+    .segmented-wrap[data-active="books"] .segmented-slider {
+      transform: translateX(100%);
+    }
+    .segmented-btn {
+      position: relative;
+      z-index: 1;
+      transition: color 0.25s ease;
+    }
+
+    /* Academic Cloth-Bound Book Card */
+    .book-shelf-card {
+      contain: layout style;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+    }
+    .book-shelf-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+    .book-spine {
+      position: relative;
+      border-radius: 6px 12px 12px 6px;
+      box-shadow:
+        inset 10px 0 0 rgba(0, 0, 0, 0.16),
+        inset 12px 0 0 rgba(255, 255, 255, 0.18),
+        0 6px 16px rgba(36, 30, 24, 0.18);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-spine::after {
+      content: '';
+      position: absolute;
+      inset: 8px 8px 8px 18px;
+      border: 1px solid rgba(255, 250, 238, 0.26);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .book-shelf-card:hover .book-spine {
+      transform: perspective(600px) rotateY(-7deg) scale(1.015);
+    }
+
+    /* Semantic Academic Action Chips */
+    .btn-meet {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+    }
+    .btn-meet:hover {
+      background: var(--accent-primary);
+      color: #fffdf8;
+      border-color: var(--accent-primary);
+    }
+    .btn-zoom {
+      background: var(--accent-ink-soft);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent-ink-border);
+    }
+    .btn-zoom:hover {
+      background: var(--accent-ink);
+      color: #fffdf8;
+      border-color: var(--accent-ink);
+    }
+    .btn-dynamic {
+      background: var(--accent-ochre-soft);
+      color: var(--accent-ochre);
+      border: 1px solid var(--accent-ochre-border);
+    }
+    .btn-dynamic:hover {
+      background: var(--accent-ochre);
+      color: #fffdf8;
+      border-color: var(--accent-ochre);
+    }
+    .btn-acad-primary {
+      background: var(--accent-primary);
+      color: #fffdf8;
+      border: 1px solid transparent;
+    }
+    .btn-acad-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+    .chip-acad-active {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 102, 78, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 102, 78, 0.45);
+    }
+
+    /* Schedule Table Sticky Column */
+    .schedule-table {
+      border-collapse: separate;
+      border-spacing: 6px;
+      width: 100%;
+      min-width: 880px;
+      table-layout: fixed;
+    }
+    .schedule-table th {
+      background: var(--table-header);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      color: var(--text-primary);
+    }
+    .schedule-table th.today-col {
+      background: var(--accent-soft);
+      border-color: var(--today-border);
+      color: var(--accent-primary);
+    }
+    .schedule-table td {
+      vertical-align: top;
+      padding: 0;
+    }
+    .schedule-table th.time-col,
+    .schedule-table td.time-col {
+      width: 96px;
+      min-width: 96px;
+      position: sticky;
+      left: 0;
+      z-index: 5;
+    }
+    .schedule-table td.today-col-cell {
+      background: var(--today-bg);
+      border-radius: 14px;
+    }
+
+    /* Toast */
+    .toast-item {
+      animation: toastIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Mobile touch & low-power optimizations */
+    @media (hover: none) {
+      .lesson-card:hover,
+      .book-shelf-card:hover,
+      .book-shelf-card:hover .book-spine {
+        transform: none;
+        box-shadow: var(--shadow-card);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-7 py-4 sm:py-6 flex flex-col gap-5">
+
+    <!-- Top Header & Navigation -->
+    <header class="glass-panel rounded-2xl px-4 py-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-[#fffdf8] shrink-0 shadow-sm" style="background: var(--accent-primary);">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-acad text-lg sm:text-xl font-bold tracking-tight leading-tight">Розклад 10-Б</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full chip-acad-active">2026–2027</span>
+          </div>
+          <p class="text-xs text-[var(--text-secondary)]">Уроки, онлайн-посилання та електронні підручники</p>
+        </div>
+      </div>
+
+      <!-- Main 2-Section Segmented Switcher -->
+      <div id="mainTabWrap" class="segmented-wrap w-full sm:w-auto min-w-[290px]" data-active="schedule" role="tablist" aria-label="Розділи сайту">
+        <div class="segmented-slider" aria-hidden="true"></div>
+        <button id="tabSchedule" type="button" role="tab" aria-selected="true"
+          class="segmented-btn flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white rounded-lg">
+          <i data-lucide="video" class="w-4 h-4"></i>
+          <span>Розклад уроків</span>
+        </button>
+        <button id="tabBooks" type="button" role="tab" aria-selected="false"
+          class="segmented-btn flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[var(--text-secondary)] rounded-lg">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Підручники</span>
+          <span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-black/15">19</span>
+        </button>
+      </div>
+
+      <!-- Quick Utility Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Bell Sound Toggle -->
+        <button id="soundToggleBtn" type="button" title="Звук дзвінка (увімк./вимк.)"
+          class="w-9 h-9 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all">
+          <i data-lucide="bell-off" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" type="button" title="Змінити тему (T)"
+          class="w-9 h-9 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Novi Znannya (NZ.UA) Shortcut -->
+        <a href="https://nz.ua/schedule/diary" target="_blank" rel="noopener noreferrer" title="Відкрити портал Нові знання (nz.ua)"
+          class="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-ink-border)] text-xs font-semibold text-[var(--text-primary)] transition-all">
+          <i data-lucide="notebook-pen" class="w-4 h-4" style="color: var(--accent-ink);"></i>
+          <span class="hidden md:inline">Нові знання</span>
+        </a>
+
+        <!-- Drive Folder Shortcut -->
+        <a href="https://drive.google.com/drive/folders/1-LX9R3GPteoXJT-774HLtjUiR_KGS2ra" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] text-xs font-semibold text-[var(--text-primary)] transition-all">
+          <i data-lucide="folder-open" class="w-4 h-4" style="color: var(--accent-ochre);"></i>
+          <span class="hidden md:inline">Google Диск</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Live School Day Command Center -->
+    <section id="liveHero" class="glass-panel hero-diary rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- Clock & Time Simulator -->
+        <div class="lg:col-span-3 flex flex-col gap-1.5 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] pb-3 lg:pb-0 lg:pr-4">
+          <div class="flex items-baseline justify-between lg:justify-start lg:gap-3">
+            <span id="liveClock" class="font-mono-num text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--accent-primary);">00:00:00</span>
+            <span id="liveDayBadge" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">—</span>
+          </div>
+
+        </div>
+
+        <!-- Active / Next Lesson Status -->
+        <div class="lg:col-span-9 flex flex-col gap-2">
+          <div class="flex items-center flex-wrap gap-2">
+            <span id="statusPill" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[var(--accent-primary)] border border-emerald-500/30">
+              <span class="w-2 h-2 rounded-full" style="background: var(--accent-primary);"></span>
+              <span id="statusLabel">Завантаження...</span>
+            </span>
+            <span id="statusTimer" class="font-mono-num text-xs font-semibold text-[var(--text-secondary)]"></span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+            <h2 id="heroSubject" class="font-serif-acad text-lg sm:text-xl font-bold tracking-tight">—</h2>
+            <span id="heroMeta" class="text-xs sm:text-sm text-[var(--text-secondary)]">—</span>
+          </div>
+          <!-- Animated Progress Bar -->
+          <div class="w-full h-2 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-[var(--border-subtle)]">
+            <div id="heroProgressBar" class="h-full rounded-full transition-all duration-700" style="width: 0%; background: var(--accent-primary);"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Filter & Sub-View Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- Search Input -->
+      <div class="relative flex-1 min-w-[220px] max-w-md">
+        <i data-lucide="search" class="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="searchInput" type="text" placeholder="Пошук предмету, вчителя або книги... ( / )"
+          class="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] focus:border-[var(--accent-primary)] focus:outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all" />
+        <button id="clearSearchBtn" type="button" aria-label="Очистити пошук"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg hover:bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Active Subject Filter Chip (when a subject is clicked to highlight) -->
+      <div id="activeFilterWrap" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl chip-acad-active text-xs font-semibold">
+        <span>Виділено: <strong id="activeFilterName"></strong></span>
+        <button id="clearSubjectFilterBtn" type="button" class="hover:text-white"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+      </div>
+
+      <!-- Sub-View & Alternating Week ("Мигалка") Switcher -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="blinkWeekToggleBtn" type="button"
+          title="Перемкнути тиждень мигалки (Вівторок: Англійська/Хімія • П'ятниця: Інформатика/Фін. грамотність)"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] text-xs font-semibold text-[var(--text-primary)] transition-all">
+          <i data-lucide="repeat" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent-ochre);"></i>
+          <span id="blinkWeekLabel">Вт: Англ • Пт: Інф</span>
+          <span id="blinkWeekTag" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md chip-acad-active">Цей тиждень</span>
+        </button>
+
+        <div id="subViewWrap" class="inline-flex items-center p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-semibold">
+          <button id="subViewGridBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg chip-acad-active transition-all">
+            <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+            <span id="subViewGridLabel">Таблиця тижня</span>
+          </button>
+          <button id="subViewAltBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all">
+            <i id="subViewAltIcon" data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+            <span id="subViewAltLabel">Фокус дня</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Content Area -->
+    <main id="mainContent" class="min-h-[480px]">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Footer Legend & Shortcuts -->
+    <footer class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent-primary);"></span> Google Meet</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent-ink);"></span> Zoom</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent-ochre);"></span> Змінне посилання (можна зберегти своє)</span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="sticky-note" class="w-3.5 h-3.5" style="color: var(--accent-plum);"></i> Нотатки ДЗ зберігаються автоматично</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
+        <span>Клавіші: <kbd class="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">1</kbd> Розклад</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">2</kbd> Підручники</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">/</kbd> Пошук</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">T</kbd> Тема</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL 1: Subject Textbooks Picker (Direct Google Drive Links) -->
+  <div id="readerModal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle">
+    <div class="modal-panel glass-panel w-full max-w-lg rounded-2xl overflow-hidden border border-[var(--border-strong)] flex flex-col">
+      <div class="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 bg-[var(--bg-surface)]">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="readerIconBox" class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"></div>
+          <div class="min-w-0">
+            <h3 id="readerModalTitle" class="text-base font-bold truncate">Підручники</h3>
+            <p id="readerModalSubtitle" class="text-xs text-[var(--text-secondary)] truncate">Оберіть файл для відкриття у Google Диску</p>
+          </div>
+        </div>
+        <button id="closeReaderBtn" type="button" aria-label="Закрити"
+          class="w-8 h-8 rounded-xl bg-[var(--bg-elevated)] hover:bg-rose-500/20 hover:text-rose-400 flex items-center justify-center transition-all shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="readerBooksList" class="p-4 flex flex-col gap-2.5 max-h-[65vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Dynamic Lesson Link / Custom Book Editor -->
+  <div id="linkModal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+    <div class="modal-panel glass-panel w-full max-w-md rounded-2xl p-5 border border-[var(--border-strong)] flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="linkModalBadge" class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md mb-1.5" style="background: var(--accent-ochre-soft); color: var(--accent-ochre); border: 1px solid var(--accent-ochre-border);">Налаштування посилання</span>
+          <h3 id="linkModalTitle" class="text-base font-bold">Предмет</h3>
+          <p id="linkModalDesc" class="text-xs text-[var(--text-secondary)] mt-0.5"></p>
+        </div>
+        <button id="closeLinkModalBtn" type="button" class="w-8 h-8 rounded-xl bg-[var(--bg-elevated)] hover:bg-rose-500/20 hover:text-rose-400 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="linkModalForm" class="flex flex-col gap-3">
+        <div id="linkTitleFieldWrap" class="hidden flex-col gap-1">
+          <label for="customBookTitleInput" class="text-xs font-semibold text-[var(--text-secondary)]">Назва підручника / файлу</label>
+          <input id="customBookTitleInput" type="text" placeholder="Наприклад: Фізика 10 клас (Бар'яхтар)"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] focus:border-[var(--accent-primary)] focus:outline-none text-[var(--text-primary)]" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="customUrlInput" class="text-xs font-semibold text-[var(--text-secondary)]">Посилання (URL)</label>
+          <input id="customUrlInput" type="url" placeholder="https://meet.google.com/... або https://us05web.zoom.us/..." required
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] focus:border-[var(--accent-primary)] focus:outline-none text-[var(--text-primary)]" />
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="clearCustomUrlBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/15 transition-all">Скинути</button>
+          <div class="flex items-center gap-2">
+            <button id="cancelLinkModalBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Скасувати</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold btn-acad-primary transition-all">Зберегти</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Homework & Notes Drawer -->
+  <div id="notesModal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
+    <div class="modal-panel glass-panel w-full max-w-md rounded-2xl p-5 border border-[var(--border-strong)] flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md mb-1.5" style="background: var(--accent-plum-soft); color: var(--accent-plum); border: 1px solid var(--border-subtle);">Домашнє завдання та нотатки</span>
+          <h3 id="notesModalTitle" class="text-base font-bold">Предмет</h3>
+        </div>
+        <button id="closeNotesModalBtn" type="button" class="w-8 h-8 rounded-xl bg-[var(--bg-elevated)] hover:bg-rose-500/20 hover:text-rose-400 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="addNoteForm" class="flex gap-2">
+        <input id="newNoteInput" type="text" placeholder="Наприклад: §14, вправа 234..."
+          class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] focus:border-[var(--accent-primary)] focus:outline-none text-[var(--text-primary)]" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold btn-acad-primary shrink-0 transition-all">Додати</button>
+      </form>
+
+      <div id="notesListContainer" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1">
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================
+    // 1. GROUNDED DATA: SUBJECTS, SCHEDULE, LINKS & DRIVE BOOKS
+    // =========================================================
+    const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1-LX9R3GPteoXJT-774HLtjUiR_KGS2ra';
+
+    const BELL_SCHEDULE = [
+      { num: 1, start: '08:30', end: '09:15', breakAfter: 10 },
+      { num: 2, start: '09:25', end: '10:10', breakAfter: 10 },
+      { num: 3, start: '10:20', end: '11:05', breakAfter: 20 },
+      { num: 4, start: '11:25', end: '12:10', breakAfter: 10 },
+      { num: 5, start: '12:20', end: '13:05', breakAfter: 10 },
+      { num: 6, start: '13:15', end: '14:00', breakAfter: 10 },
+      { num: 7, start: '14:10', end: '14:55', breakAfter: 10 },
+      { num: 8, start: '15:05', end: '15:50', breakAfter: 0 }
+    ];
+
+    const DAYS = [
+      { id: 1, name: 'Понеділок', short: 'Пн' },
+      { id: 2, name: 'Вівторок', short: 'Вт' },
+      { id: 3, name: 'Середа', short: 'Ср' },
+      { id: 4, name: 'Четвер', short: 'Чт' },
+      { id: 5, name: "П'ятниця", short: 'Пт' }
+    ];
+
+    const SUBJECTS = {
+      biology: {
+        id: 'biology',
+        name: 'Біологія',
+        teacher: 'Келеберда Н.О.',
+        color: '#2d6a4f',
+        gradient: 'from-[#2d6a4f] to-[#1b4332]',
+        icon: 'dna',
+        platform: 'zoom',
+        url: 'https://us04web.zoom.us/j/8323196754?pwd=qoYB5IvLHu721talLM5vaPtgqOn0Ya.1',
+        books: [
+          { id: '1CVUQ_be4f9AyrpI7N71YQwC9pIT-qjzi', label: 'Підручник', title: 'Біологія (підручник).pdf', meta: '10 клас • 19.0 МБ', type: 'pdf' },
+          { id: '1jO_w_Trne8bhiM9g08rngVWqPHDJtSHG', label: 'Робочий зошит', title: 'Біологія (робочий зошит).pdf', meta: '10 клас • 20.7 МБ', type: 'pdf' },
+          { id: '1ly-TduljQAdkBJA4KuF6CJCoEVSlo_Z1', label: 'Лабораторні', title: 'Біологія (зошит для лабораторних робіт).pdf', meta: '10 клас • 0.6 МБ', type: 'pdf' }
+        ]
+      },
+      math: {
+        id: 'math',
+        name: 'Математика',
+        teacher: 'Кузьменко Л.В.',
+        color: '#2c4a6e',
+        gradient: 'from-[#2c4a6e] to-[#1d3557]',
+        icon: 'calculator',
+        platform: 'zoom',
+        url: 'https://us05web.zoom.us/j/4616100076?pwd=L1JiNWxiQVZybDFCMnJkbVdBRkhhdz09',
+        books: [
+          { id: '1k8xJPUF5PhXT54Mii-eCj2oIZ6qYE0dt', label: 'Підручник', title: 'Математика 10. Стандарт.pdf', meta: 'О.С. Істер, 2018 • 39.1 МБ', type: 'pdf' }
+        ]
+      },
+      ukr_lang: {
+        id: 'ukr_lang',
+        name: 'Українська мова',
+        teacher: 'Рябих С.С.',
+        color: '#b07d2b',
+        gradient: 'from-[#b07d2b] to-[#8a5d19]',
+        icon: 'feather',
+        platform: 'meet',
+        url: 'https://meet.google.com/vif-ettn-nac',
+        books: [
+          { id: '1UA-mkciTlAv0MPBQtK_7G3dvfn4W-PpN', label: 'Підручник (профіль)', title: 'Українська мова 10 клас (профіль).pdf', meta: 'С.О. Караман та ін., 2018 • 10.5 МБ', type: 'pdf' }
+        ]
+      },
+      ukr_lit: {
+        id: 'ukr_lit',
+        name: 'Українська література',
+        teacher: 'Рябих С.С.',
+        color: '#b4532a',
+        gradient: 'from-[#b4532a] to-[#8c3d1c]',
+        icon: 'book-marked',
+        platform: 'meet',
+        url: 'https://meet.google.com/vif-ettn-nac',
+        books: [
+          { id: '1y2-qIGMFIF2gpDfBGm6rUhC3orPOxOqG', label: 'Підручник', title: 'Українська література 10 клас (стандарт).pdf', meta: 'Рівень стандарту • 18.0 МБ', type: 'pdf' }
+        ]
+      },
+      foreign_lit: {
+        id: 'foreign_lit',
+        name: 'Зарубіжна література',
+        teacher: 'Рябих С.С.',
+        color: '#8f3f58',
+        gradient: 'from-[#8f3f58] to-[#6b2c40]',
+        icon: 'sparkles',
+        platform: 'meet',
+        url: 'https://meet.google.com/vif-ettn-nac',
+        books: [
+          { id: '1dUPWyUlHcG7rbcdx__mwB6W_g8GcHzpc', label: 'Підручник', title: 'Зарубіжна література 10 клас.pdf', meta: '10 клас • 13.0 МБ', type: 'pdf' }
+        ]
+      },
+      english: {
+        id: 'english',
+        name: 'Англійська мова',
+        teacher: 'Городілова Л.І.',
+        color: '#2f6f7e',
+        gradient: 'from-[#2f6f7e] to-[#204e59]',
+        icon: 'languages',
+        platform: 'meet',
+        url: 'https://meet.google.com/hgs-gooi-ksv',
+        books: [
+          { id: '19pb-bXt7SkQMFxySlPi2XpPLqp6QNawS', label: 'Підручник PDF', title: 'Anglijska-mova-10-klas-Karpjuk-2018 (1).pdf', meta: 'О.Д. Карпюк, 2018 • 13.9 МБ', type: 'pdf' },
+          { id: '1JnusffHBF4Af47_av9cWWZAJc1FbL8G_7p1oLhTEdYE', label: 'Google Документ', title: 'Anglijska-mova-10-klas-Karpjuk-2018 (1)', meta: 'О.Д. Карпюк • Google Doc', type: 'gdoc' }
+        ]
+      },
+      physics: {
+        id: 'physics',
+        name: 'Фізика',
+        teacher: 'Дятов Ф.М.',
+        color: '#5b4b7a',
+        gradient: 'from-[#5b4b7a] to-[#3f3357]',
+        icon: 'atom',
+        platform: 'zoom',
+        url: 'https://us04web.zoom.us/j/74180223023?pwd=mvsMMpe5wePdb1VmBbqXDJFTuWKBLg.1',
+        books: [
+          { id: '1XkguqZGiHrsuEu6dQIi8en4-8Rg2kwd1', label: 'Підручник', title: 'Fizyka-10-klas-Barjakhtar-2018.pdf', meta: "В.Г. Бар'яхтар, С.О. Довгий, 2018 • 7.1 МБ", type: 'pdf' }
+        ]
+      },
+      chemistry: {
+        id: 'chemistry',
+        name: 'Хімія',
+        teacher: 'Ільєнко В.І.',
+        color: '#734b70',
+        gradient: 'from-[#734b70] to-[#523450]',
+        icon: 'flask-conical',
+        platform: 'dynamic',
+        url: '',
+        books: [
+          { id: '1dejT4h1jFIDxfV-PkmeQkTrXICSs72ON', label: 'Підручник', title: '10 клас. Хімія (підручник).pdf', meta: 'П.П. Попель, Л.С. Крикля, 2018 • 4.0 МБ', type: 'pdf' }
+        ]
+      },
+      informatics: {
+        id: 'informatics',
+        name: 'Інформатика',
+        teacher: 'Буторіна О.Г.',
+        color: '#3d5278',
+        gradient: 'from-[#3d5278] to-[#283854]',
+        icon: 'cpu',
+        platform: 'zoom',
+        url: 'https://us05web.zoom.us/j/81948994276?pwd=RNx5WKFtapOTy9Xhy7sFXCxOuxhVVq.1',
+        books: [
+          { id: '14uzb2bgmIlj4skUaHC2pKsRi37hbQJv8', label: 'Підручник', title: '10-11 клас. Інформатика (підручник).pdf', meta: '10–11 клас • 22.6 МБ', type: 'pdf' }
+        ]
+      },
+      finance: {
+        id: 'finance',
+        name: 'Фінансова грамотність',
+        teacher: 'Корж Т.О.',
+        color: '#2e6f65',
+        gradient: 'from-[#2e6f65] to-[#1f4f48]',
+        icon: 'coins',
+        platform: 'zoom',
+        url: 'https://us05web.zoom.us/j/83538422808?pwd=fJXzEbAa1YfUA9zECc43wu4xsr6HxQ.1',
+        books: [
+          { id: '1txmcfjgTeOTMtO-1TD4Cpfc99QiLcFbA', label: 'Підручник', title: '10-11 клас. Фінансова грамотність. (підручник).pdf', meta: '10–11 клас • 93.4 МБ', type: 'pdf' }
+        ]
+      },
+      hist_ukr: {
+        id: 'hist_ukr',
+        name: 'Історія України',
+        teacher: 'Герасименко А.В.',
+        color: '#9c5a25',
+        gradient: 'from-[#9c5a25] to-[#734018]',
+        icon: 'landmark',
+        platform: 'zoom',
+        url: 'https://us05web.zoom.us/j/82036865544?pwd=tjvxHtYU44tecA0LtQFGxbqljnqEbV.1',
+        books: [
+          { id: '14sO9nzTImj4LhbZ6UQD9ymMCc3SeiTRn', label: 'Підручник', title: 'Історія України 10 клас (Підручник. Рівень стандарту).pdf', meta: 'В.С. Власов та ін., 2023 • 17.1 МБ', type: 'pdf' }
+        ]
+      },
+      hist_world: {
+        id: 'hist_world',
+        name: 'Всесвітня історія',
+        teacher: 'Герасименко А.В.',
+        color: '#a6442e',
+        gradient: 'from-[#a6442e] to-[#7a2e1e]',
+        icon: 'globe',
+        platform: 'zoom',
+        url: 'https://us05web.zoom.us/j/82036865544?pwd=tjvxHtYU44tecA0LtQFGxbqljnqEbV.1',
+        books: [
+          { id: '1TCVQUSbMgnAsMzmZzK7Pci_UANTIAzKS', label: 'Підручник', title: 'Підручник Всесвітня історія 10 клас (Рівень стандарту).pdf', meta: 'Рівень стандарту • 3.2 МБ', type: 'pdf' }
+        ]
+      },
+      civic: {
+        id: 'civic',
+        name: 'Громадянська освіта',
+        teacher: 'Шляхов В.О.',
+        color: '#356380',
+        gradient: 'from-[#356380] to-[#24465c]',
+        icon: 'scale',
+        platform: 'meet',
+        url: 'https://meet.google.com/iyf-eeji-ind',
+        books: [
+          { id: '17mVHKe_EPAoTsUN16zeu6okD9T8ns8oW', label: 'Підручник', title: 'Громадянська освіта 10 кл. Гісем О.О..pdf', meta: 'О.О. Гісем • 9.5 МБ', type: 'pdf' }
+        ]
+      },
+      geography: {
+        id: 'geography',
+        name: 'Географія',
+        teacher: 'Губар Л.Ю.',
+        color: '#4a7043',
+        gradient: 'from-[#4a7043] to-[#334f2e]',
+        icon: 'compass',
+        platform: 'meet',
+        url: 'https://meet.google.com/uyi-wdrb-qgy',
+        books: [
+          { id: '1VSseUfRmyEr-WA2pv2U7myPzgtbzrMX0', label: 'Підручник', title: 'ГЕОГРАФІЯ 10 клас.pdf', meta: '10 клас • 5.8 МБ', type: 'pdf' },
+          { id: '1GjDFJCRlOpqE9W_Q72E26dW7qjN3IhKf', label: 'Атлас', title: 'АТЛАС З ГЕОГРАФІЇ 10 клас.pdf', meta: '10 клас • 39.1 МБ', type: 'pdf' },
+          { id: '1UtGVED6yvqmjidjuYGdDTyvm1m_Flxvj', label: 'Контурна карта', title: 'Контурна карта з географії 10 клас.pdf', meta: '10 клас • 14.8 МБ', type: 'pdf' }
+        ]
+      },
+      pe: {
+        id: 'pe',
+        name: 'Фізкультура',
+        teacher: 'Безуглий С.М.',
+        color: '#9e3f45',
+        gradient: 'from-[#9e3f45] to-[#752b30]',
+        icon: 'dumbbell',
+        platform: 'meet',
+        url: 'https://meet.google.com/ptr-kjji-wjg',
+        books: [],
+        practical: true
+      },
+      defense: {
+        id: 'defense',
+        name: 'Захист України',
+        teacher: 'Марченко Ю.В.',
+        color: '#627337',
+        gradient: 'from-[#627337] to-[#465424]',
+        icon: 'shield',
+        platform: 'dynamic',
+        url: '',
+        books: []
+      }
+    };
+
+    // Exact 8x5 Weekly Schedule Matrix from image_478142.jpg
+    // Split cells use { split: true, num: 'subjectId', den: 'subjectId' }
+    const SCHEDULE_GRID = [
+      // 1 урок (8:30 - 9:15)
+      ['ukr_lang', 'math', 'ukr_lang', 'pe', { split: true, num: 'informatics', den: 'finance' }],
+      // 2 урок (9:25 - 10:10)
+      ['biology', 'pe', 'biology', 'math', 'hist_world'],
+      // 3 урок (10:20 - 11:05)
+      ['math', 'finance', 'physics', 'defense', 'pe'],
+      // 4 урок (11:25 - 12:10)
+      ['informatics', 'physics', 'math', 'physics', 'foreign_lit'],
+      // 5 урок (12:20 - 13:05)
+      ['chemistry', 'hist_ukr', 'english', 'civic', 'civic'],
+      // 6 урок (13:15 - 14:00)
+      ['ukr_lit', 'hist_world', 'geography', 'ukr_lang', 'english'],
+      // 7 урок (14:10 - 14:55)
+      ['hist_ukr', { split: true, num: 'english', den: 'chemistry' }, 'ukr_lit', 'ukr_lang', null],
+      // 8 урок (15:05 - 15:50)
+      ['geography', 'defense', null, null, null]
+    ];
+
+    // =========================================================
+    // 2. APPLICATION STATE & SAFE LOCALSTORAGE PERSISTENCE
+    // =========================================================
+    const NZ_WEEK_KEY = '2026-11-30-files';
+    const DEFAULT_NZ_NOTES = {
+      biology: [
+        { id: 'nz_bio_1', text: '[Пн, 30.11] Практична робота 1: виконати практичну роботу за документом (письмово). Тема: складання схем обміну вуглеводів, ліпідів та білків.', done: false }
+      ],
+      ukr_lang: [
+        {
+          id: 'nz_ukrl_1',
+          text: '[Пн, 30.11] Опрацювати словник типових лексичних помилок та виконати тест: https://www.classtime.com/code/HHF4GM • Презентація: https://docs.google.com/presentation/d/1rgvUhbF0wR-QPklOHuT5yu7zTMRU2txgwjLdTI1r6BA/edit',
+          files: [{ name: 'Повний збірник лексичних помилок НМТ .pdf', url: 'https://nz.ua/uploaded/e80bcbe2-ec95-11f1-9862-b8ca3a6c4b40' }],
+          done: false
+        }
+      ],
+      math: [
+        { id: 'nz_math_1', text: '[Пн, 30.11] Алгебра: опрацювати §9 та презентацію «Властивості тригонометричних функцій», виконати №9.2, №9.4', done: false },
+        { id: 'nz_math_2', text: '[Вт, 01.12] Геометрія: опрацювати §6 (стор. 282–287), закріпити теореми про перпендикулярність прямих та площин, виконати №6.21, №6.25', done: false }
+      ],
+      informatics: [
+        {
+          id: 'nz_inf_1',
+          text: '[Пн, 30.11] Опрацювати презентацію, П. 3.2 (стор. 82–86), виконати завдання №3 на стор. 86 (в зошиті)',
+          files: [{ name: 'Інформатика_10 клас_30.11.26.pptx', url: 'https://nz.ua/uploaded/f748b069-ec36-11f1-8b48-90e2bae2550c' }],
+          done: false
+        }
+      ],
+      chemistry: [
+        {
+          id: 'nz_chem_1',
+          text: '[Пн, 30.11] Опрацювати §11, 12 та презентацію; виконати №79 (стор. 67) і №82, 83 (стор. 73, письмово); відеодосліди: https://youtu.be/H2pUmfujheU?si=S-bnzZOs7VMFjhIo',
+          files: [{ name: 'бензен 10кл.pptx', url: 'https://nz.ua/uploaded/edd1717a-ec09-11f1-ab8f-e4434b20a478' }],
+          done: false
+        },
+        { id: 'nz_chem_2', text: '[Пн, 30.11] Матеріали уроку (бензен): відеоурок https://youtu.be/B365suarFKk?si=VyAMFNWjfOipG0nX • реакції заміщення/приєднання: https://youtu.be/avwL-il7s3Q , https://youtu.be/45mTe-UdgAI , https://youtu.be/PmZrH4PbFEs?si=UsdZ4KmGqALx9A2I • Zoom (30.11): https://us04web.zoom.us/j/75117464220?pwd=AMrBPlIxRRvv0qXyfcAfbDNIbIM6MH.1', done: false }
+      ],
+      ukr_lit: [
+        { id: 'nz_ukrlit_1', text: '[Пн, 30.11] Прочитати поему «Мойсей» І. Франка, записати паспорт твору, письмово відповісти: «У чому полягає трагізм образу Мойсея та його ролі як духовного провідника народу?» • Відеоурок: https://youtu.be/lX2BcMvMpHM?si=gxKvvtPGva8uObsK', done: false }
+      ],
+      hist_ukr: [
+        { id: 'nz_hukr_1', text: '[Пн, 30.11] Опрацювати §12 з підручника (усно) та на стор. 118 дати відповідь на питання (усно)', done: false }
+      ],
+      geography: [
+        {
+          id: 'nz_geo_1',
+          text: '[Пн, 30.11] Опрацювати §17 та презентацію, усно відповісти на питання стор. 107; відео: https://youtu.be/GhyUxC5-K3A , https://youtu.be/II37VIGxLz0 • Письмово в зошиті: порівняти політичну й фізичну карти Азії, визначити забезпеченість субрегіонів ресурсами (таблиця) та передумови економічного розвитку (стор. 107)',
+          files: [{ name: 'Єкономіко-географічне положення Азії.pptx', url: 'https://nz.ua/uploaded/ebef7e43-ec24-11f1-ab8f-e4434b20a478' }],
+          done: false
+        }
+      ],
+      finance: [
+        { id: 'nz_fin_1', text: '[Вт, 01.12] Опрацювати §5 (стор. 50–52), виконати задачу 5.1 на стор. 55 (письмово)', done: false }
+      ],
+      physics: [
+        { id: 'nz_phys_1', text: '[Вт, 01.12] Опрацювати §19, виконати завд. 5, 6 (вправа 19) • Відеоурок: https://www.youtube.com/watch?v=FoNFQf9k-UI&list=PLNh7yDWmHUIuJdBNIejLeSNSC-KNIt-3K', done: false },
+        { id: 'nz_phys_2', text: '[Ср, 02.12] Повторити §19, виконати завд. 3, 4 (вправа 19); за бажанням виконати тестові завдання', done: false },
+        { id: 'nz_phys_3', text: '[Чт, 03.12] Опрацювати §20, виконати експериментальне завдання на стор. 130 підручника', done: false }
+      ],
+      hist_world: [
+        { id: 'nz_hworld_1', text: '[Вт, 01.12] Опрацювати §14 з підручника (усно) та на стор. 80 виконати завдання (усно)', done: false }
+      ],
+      english: [
+        { id: 'nz_eng_1', text: '[Вт, 01.12] Вивчити нові слова, записати у словник; Впр. 1, 2, 3 стор. 108–109 (письмово); опрацювати лексику за посиланням', done: false }
+      ],
+      civic: [
+        { id: 'nz_civ_1', text: '[Чт, 03.12] Виконати надані завдання. Підготуватись до ТО.', done: false }
+      ],
+      foreign_lit: [
+        { id: 'nz_flit_1', text: '[Пт, 04.12] ПЧ: виразно читати вірші В. Вітмена зі збірки «Листя трави» (дистанційно)', done: false }
+      ]
+    };
+
+    const STORAGE_KEY = 'rozklad_10b_2026_state_v1';
+
+    const state = {
+      activeTab: 'schedule', // 'schedule' | 'books'
+      scheduleView: 'grid',  // 'grid' | 'day'
+      booksView: 'grid',     // 'grid' | 'shelf'
+      selectedDay: 1,        // 1..5 for Day Focus view
+      weekMode: 'num',       // 'num' (Вт Англ / Пт Інф) | 'den' (Вт Хімія / Пт Фін. грам.)
+      theme: 'light',        // 'light' (Зошит) | 'dark' (Дошка)
+      soundEnabled: false,
+      searchQuery: '',
+      highlightedSubject: null,
+      timeSim: 'real',       // 'real' or 'DAY-HH:MM'
+      customLinks: {},       // { subjectId: 'https://...' }
+      customBooks: {},       // { subjectId: [{ id, label, title, meta, customUrl }] }
+      notes: {},             // { subjectId: [{ id, text, done }] }
+      seededNzWeek: null,
+      lastBellSignal: null,
+      modalContext: null
+    };
+
+    function seedNzHomeworkIfNeeded() {
+      if (state.seededNzWeek === NZ_WEEK_KEY) return;
+      Object.keys(state.notes).forEach(subjId => {
+        if (Array.isArray(state.notes[subjId])) {
+          state.notes[subjId] = state.notes[subjId].filter(n => !String(n.id || '').startsWith('nz_'));
+        }
+      });
+      Object.entries(DEFAULT_NZ_NOTES).forEach(([subjId, items]) => {
+        if (!Array.isArray(state.notes[subjId])) state.notes[subjId] = [];
+        items.forEach(item => state.notes[subjId].push({ ...item }));
+      });
+      state.seededNzWeek = NZ_WEEK_KEY;
+      savePersistedState();
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.academicTheme === 'light' || parsed.academicTheme === 'dark') state.theme = parsed.academicTheme;
+          if (typeof parsed.soundEnabled === 'boolean') state.soundEnabled = parsed.soundEnabled;
+          if (parsed.customLinks && typeof parsed.customLinks === 'object') state.customLinks = parsed.customLinks;
+          if (parsed.customBooks && typeof parsed.customBooks === 'object') state.customBooks = parsed.customBooks;
+          if (parsed.notes && typeof parsed.notes === 'object') state.notes = parsed.notes;
+          if (typeof parsed.seededNzWeek === 'string') state.seededNzWeek = parsed.seededNzWeek;
+        }
+      } catch (e) {
+        // Ignore sandbox storage restrictions
+      }
+      seedNzHomeworkIfNeeded();
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          academicTheme: state.theme,
+          weekMode: state.weekMode,
+          soundEnabled: state.soundEnabled,
+          customLinks: state.customLinks,
+          customBooks: state.customBooks,
+          notes: state.notes,
+          seededNzWeek: state.seededNzWeek
+        }));
+      } catch (e) {
+        // Ignore sandbox storage restrictions
+      }
+    }
+
+    // =========================================================
+    // 3. HELPERS: LINKS, BOOKS, TIME, SOUND & TOASTS
+    // =========================================================
+    function getEffectiveLessonUrl(subjectId) {
+      if (state.customLinks[subjectId]) return state.customLinks[subjectId];
+      return SUBJECTS[subjectId]?.url || '';
+    }
+
+    function getSubjectBooks(subjectId) {
+      const base = SUBJECTS[subjectId]?.books || [];
+      const extra = state.customBooks[subjectId] || [];
+      return [...base, ...extra];
+    }
+
+    function getBookPreviewUrl(book) {
+      if (book.customUrl) {
+        const m = book.customUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+        return book.customUrl;
+      }
+      if (book.type === 'gdoc') {
+        return `https://docs.google.com/document/d/${book.id}/preview`;
+      }
+      return `https://drive.google.com/file/d/${book.id}/preview`;
+    }
+
+    function getBookViewUrl(book) {
+      if (book.customUrl) return book.customUrl;
+      if (book.type === 'gdoc') {
+        return `https://docs.google.com/document/d/${book.id}/edit?usp=drivesdk`;
+      }
+      return `https://drive.google.com/file/d/${book.id}/view?usp=drivesdk`;
+    }
+
+    function getBookDownloadUrl(book) {
+      if (book.customUrl) return book.customUrl;
+      if (book.type === 'gdoc') {
+        return `https://docs.google.com/document/d/${book.id}/export?format=pdf`;
+      }
+      return `https://drive.google.com/uc?export=download&id=${book.id}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function getCurrentClockInfo() {
+      if (state.timeSim !== 'real') {
+        const [dStr, hm] = state.timeSim.split('-');
+        const [h, m] = hm.split(':').map(Number);
+        const realSec = new Date().getSeconds();
+        return {
+          dayOfWeek: Number(dStr),
+          hours: h,
+          minutes: m,
+          seconds: realSec,
+          totalSeconds: h * 3600 + m * 60 + realSec,
+          isSimulated: true
+        };
+      }
+      const now = new Date();
+      return {
+        dayOfWeek: now.getDay(), // 0=Sun, 1=Mon..5=Fri, 6=Sat
+        hours: now.getHours(),
+        minutes: now.getMinutes(),
+        seconds: now.getSeconds(),
+        totalSeconds: now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds(),
+        isSimulated: false
+      };
+    }
+
+    // Anchor: Monday, Nov 30, 2026 = Week 'num' (Tue: English, Fri: Informatics)
+    // Next week (Dec 7, 2026) = Week 'den' (Tue: Chemistry, Fri: Financial Literacy)
+    function getCurrentRealWeekParity() {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const anchorMonday = new Date(2026, 10, 30).getTime(); // Nov 30, 2026
+      const diffDays = Math.floor((todayMidnight - anchorMonday) / 86400000);
+      const diffWeeks = Math.floor(diffDays / 7);
+      return (((diffWeeks % 2) + 2) % 2 === 0) ? 'num' : 'den';
+    }
+
+    function getShortAltName(subjectId) {
+      const map = {
+        english: 'Англ.',
+        chemistry: 'Хімія',
+        informatics: 'Інф.',
+        finance: 'Фін. гр.'
+      };
+      return map[subjectId] || (SUBJECTS[subjectId]?.name || '');
+    }
+
+    function resolveCellSubjects(cell) {
+      if (!cell) return [];
+      if (typeof cell === 'string') return [{ id: cell, half: null }];
+      if (cell.split) {
+        if (state.weekMode === 'den') return [{ id: cell.den, half: 'den', altId: cell.num }];
+        return [{ id: cell.num, half: 'num', altId: cell.den }];
+      }
+      return [];
+    }
+
+    function playBellChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.14 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.6);
+        });
+      } catch (e) {
+        // Audio blocked before user gesture
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-primary)]',
+        success: 'border-[var(--accent-border)] bg-[var(--bg-card)] text-[var(--accent-primary)]',
+        warn: 'border-[var(--accent-ochre-border)] bg-[var(--bg-card)] text-[var(--accent-ochre)]'
+      };
+      toast.className = `toast-item pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs font-semibold flex items-center gap-2 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : type === 'warn' ? 'alert-circle' : 'info'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons({ nodes: [toast] });
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, label = 'Посилання скопійовано') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label, 'success')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(label, 'success');
+      } catch (e) {
+        showToast('Не вдалося скопіювати', 'warn');
+      }
+    }
+
+    // =========================================================
+    // 4. LIVE COMMAND CENTER (HERO STRIP) UPDATER
+    // =========================================================
+    function getLiveSchoolState() {
+      const clock = getCurrentClockInfo();
+      const dayIdx = clock.dayOfWeek - 1; // 0..4 for Mon..Fri
+      const isSchoolDay = dayIdx >= 0 && dayIdx <= 4;
+
+      if (!isSchoolDay) {
+        return { mode: 'weekend', clock, dayIdx: 0, activeLessonIdx: -1, nextLessonIdx: 0 };
+      }
+
+      // Find all populated lessons for today
+      const todayLessons = [];
+      for (let i = 0; i < BELL_SCHEDULE.length; i++) {
+        const cell = SCHEDULE_GRID[i][dayIdx];
+        if (cell) todayLessons.push({ idx: i, bell: BELL_SCHEDULE[i], cell });
+      }
+
+      const nowSec = clock.totalSeconds;
+
+      for (let k = 0; k < todayLessons.length; k++) {
+        const item = todayLessons[k];
+        const startSec = toMinutes(item.bell.start) * 60;
+        const endSec = toMinutes(item.bell.end) * 60;
+
+        if (nowSec >= startSec && nowSec < endSec) {
+          return {
+            mode: 'lesson',
+            clock,
+            dayIdx,
+            activeLessonIdx: item.idx,
+            item,
+            remainingSec: endSec - nowSec,
+            progress: ((nowSec - startSec) / (endSec - startSec)) * 100
+          };
+        }
+
+        if (nowSec < startSec) {
+          const prevItem = k > 0 ? todayLessons[k - 1] : null;
+          const prevEndSec = prevItem ? toMinutes(prevItem.bell.end) * 60 : startSec - 1800;
+          const isBreak = Boolean(prevItem && nowSec >= prevEndSec);
+          const span = Math.max(1, startSec - prevEndSec);
+          return {
+            mode: isBreak ? 'break' : 'before',
+            clock,
+            dayIdx,
+            activeLessonIdx: -1,
+            nextItem: item,
+            remainingSec: startSec - nowSec,
+            progress: isBreak ? ((nowSec - prevEndSec) / span) * 100 : 0
+          };
+        }
+      }
+
+      return { mode: 'done', clock, dayIdx, activeLessonIdx: -1 };
+    }
+
+    function formatCountdown(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(rem)}` : `${pad(mins)}:${pad(rem)}`;
+    }
+
+    let lastRenderedLiveKey = '';
+
+    let lastHeroStaticKey = '';
+    function updateLiveHero() {
+      const info = getLiveSchoolState();
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${pad(info.clock.hours)}:${pad(info.clock.minutes)}:${pad(info.clock.seconds)}`;
+
+      const dayNames = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', "П'ятниця", 'Субота'];
+      document.getElementById('liveDayBadge').textContent = dayNames[info.clock.dayOfWeek] || 'Понеділок';
+
+      const statusPill = document.getElementById('statusPill');
+      const statusLabel = document.getElementById('statusLabel');
+      const statusTimer = document.getElementById('statusTimer');
+      const heroSubject = document.getElementById('heroSubject');
+      const heroMeta = document.getElementById('heroMeta');
+      const heroProgressBar = document.getElementById('heroProgressBar');
+
+      let focusSubjectIds = [];
+      let bellSignalKey = `${info.mode}-${info.activeLessonIdx}`;
+
+      if (info.mode === 'lesson') {
+        const subs = resolveCellSubjects(info.item.cell);
+        focusSubjectIds = subs.map(s => s.id);
+        const primary = SUBJECTS[subs[0].id];
+        const titleText = subs.length > 1 ? `${SUBJECTS[subs[0].id].name} / ${SUBJECTS[subs[1].id].name}` : primary.name;
+        const teacherText = subs.length > 1 ? `${SUBJECTS[subs[0].id].teacher} • ${SUBJECTS[subs[1].id].teacher}` : primary.teacher;
+
+        statusPill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full chip-acad-active';
+        statusLabel.textContent = `Зараз триває • ${info.item.bell.num} урок`;
+        statusTimer.textContent = `До кінця уроку: ${formatCountdown(info.remainingSec)}`;
+        heroSubject.textContent = titleText;
+        heroMeta.textContent = `${info.item.bell.start}–${info.item.bell.end} • ${teacherText}`;
+        heroProgressBar.style.width = `${Math.min(100, Math.max(2, info.progress))}%`;
+        heroProgressBar.className = 'h-full rounded-full transition-all duration-700'; heroProgressBar.style.background = 'var(--accent-primary)';
+      } else if (info.mode === 'break' || info.mode === 'before') {
+        const subs = resolveCellSubjects(info.nextItem.cell);
+        focusSubjectIds = subs.map(s => s.id);
+        const primary = SUBJECTS[subs[0].id];
+        const titleText = subs.length > 1 ? `${SUBJECTS[subs[0].id].name} / ${SUBJECTS[subs[1].id].name}` : primary.name;
+
+        statusPill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full btn-dynamic';
+        statusLabel.textContent = info.mode === 'break' ? `Перерва • Далі ${info.nextItem.bell.num} урок` : `Наступний • ${info.nextItem.bell.num} урок`;
+        statusTimer.textContent = `Початок через: ${formatCountdown(info.remainingSec)}`;
+        heroSubject.textContent = titleText;
+        heroMeta.textContent = `${info.nextItem.bell.start}–${info.nextItem.bell.end} • ${primary.teacher}`;
+        heroProgressBar.style.width = `${info.mode === 'break' ? Math.min(100, Math.max(4, info.progress)) : 0}%`;
+        heroProgressBar.className = 'h-full rounded-full transition-all duration-700'; heroProgressBar.style.background = 'var(--accent-ochre)';
+      } else if (info.mode === 'done') {
+        statusPill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full btn-zoom';
+        statusLabel.textContent = 'Уроки на сьогодні завершено';
+        statusTimer.textContent = 'Час для відпочинку або ДЗ';
+        heroSubject.textContent = 'Гарного вечора!';
+        heroMeta.textContent = 'Усі уроки дня завершено — можна переглянути підручники на завтра';
+        heroProgressBar.style.width = '100%';
+        heroProgressBar.className = 'h-full rounded-full transition-all duration-700'; heroProgressBar.style.background = 'var(--accent-ink)';
+      } else {
+        statusPill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full btn-zoom';
+        statusLabel.textContent = 'Вихідний день';
+        statusTimer.textContent = 'Навчальний тиждень почнеться у понеділок';
+        heroSubject.textContent = 'Відпочинок перед новим тижнем';
+        heroMeta.textContent = 'Перший урок у понеділок о 08:30 — Українська мова';
+        heroProgressBar.style.width = '0%';
+      }
+
+      // Trigger bell chime on state transition
+      if (state.lastBellSignal && state.lastBellSignal !== bellSignalKey && (info.mode === 'lesson' || info.mode === 'break')) {
+        playBellChime();
+      }
+      state.lastBellSignal = bellSignalKey;
+
+    }
+
+    // =========================================================
+    // 5. FILTER MATCHING LOGIC
+    // =========================================================
+    function matchesFilter(subjectId) {
+      const subj = SUBJECTS[subjectId];
+      if (!subj) return false;
+      if (state.highlightedSubject && state.highlightedSubject !== subjectId) {
+        return false;
+      }
+      if (!state.searchQuery.trim()) return true;
+      const q = state.searchQuery.trim().toLowerCase();
+      if (subj.name.toLowerCase().includes(q) || subj.teacher.toLowerCase().includes(q)) return true;
+      const books = getSubjectBooks(subjectId);
+      return books.some(b => b.title.toLowerCase().includes(q) || b.label.toLowerCase().includes(q));
+    }
+
+    function isFilterActive() {
+      return Boolean(state.searchQuery.trim() || state.highlightedSubject);
+    }
+
+    // =========================================================
+    // 6. RENDERERS: SCHEDULE TABLE, DAY FOCUS, BOOKS TABLE, SHELF
+    // =========================================================
+    function renderLessonItemCard(subjectId, opts = {}) {
+      const subj = SUBJECTS[subjectId];
+      const url = getEffectiveLessonUrl(subjectId);
+      const isCustom = Boolean(state.customLinks[subjectId]);
+      const books = getSubjectBooks(subjectId);
+      const notesCount = (state.notes[subjectId] || []).filter(n => !n.done).length;
+      const matched = matchesFilter(subjectId);
+      const filterOn = isFilterActive();
+
+      let halfDimmed = false;
+      if (opts.half && state.weekMode !== 'both' && state.weekMode !== opts.half) {
+        halfDimmed = true;
+      }
+
+      const cardClasses = [
+        'lesson-card p-2.5 flex flex-col gap-2',
+        opts.isLive ? 'is-live' : '',
+        (filterOn && !matched) || halfDimmed ? 'dimmed' : '',
+        (filterOn && matched && !halfDimmed) ? 'highlighted' : ''
+      ].filter(Boolean).join(' ');
+
+      // Platform / Link button
+      let linkBtnHtml = '';
+      if (subj.platform === 'dynamic' && !url) {
+        linkBtnHtml = `<button type="button" data-action="edit-link" data-subject="${subjectId}"
+          class="flex-1 min-w-0 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg btn-dynamic text-[11px] font-bold whitespace-nowrap transition-all">
+          <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+          <span class="truncate">Змінне</span>
+        </button>`;
+      } else {
+        const isMeet = url.includes('meet.google.com') || (subj.platform === 'meet' && !isCustom);
+        const badgeStyle = isMeet
+          ? 'btn-meet'
+          : 'btn-zoom';
+        const label = isCustom ? (isMeet ? 'Meet (своє)' : 'Своє') : (isMeet ? 'Meet' : 'Zoom');
+        linkBtnHtml = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+          class="flex-1 min-w-0 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border text-[11px] font-bold whitespace-nowrap transition-all ${badgeStyle}">
+          <i data-lucide="video" class="w-3 h-3"></i>
+          <span>${label}</span>
+          <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-75"></i>
+        </a>`;
+      }
+
+      const halfBadge = opts.altId
+        ? `<button type="button" data-action="toggle-blink" title="Мигалка: перемкнути на «${escapeHtml(SUBJECTS[opts.altId].name)}» (інший тиждень)"
+            class="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-md btn-dynamic transition-all shrink-0">
+            <i data-lucide="arrow-left-right" class="w-2.5 h-2.5"></i>
+            <span>${escapeHtml(getShortAltName(opts.altId))}</span>
+          </button>`
+        : '';
+
+      const liveBadge = opts.isLive
+        ? `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded text-[#fffdf8] tracking-wider" style="background: var(--accent-primary);">LIVE</span>`
+        : '';
+
+      return `
+        <div class="${cardClasses}" style="border-left: 3px solid ${subj.color};">
+          <div class="flex items-start justify-between gap-1.5">
+            <button type="button" data-action="highlight-subject" data-subject="${subjectId}"
+              class="text-left group flex items-start gap-2 min-w-0 flex-1" title="Натисніть, щоб виділити всі уроки цього предмету">
+              <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style="background:${subj.color}22; color:${subj.color};">
+                <i data-lucide="${subj.icon}" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold leading-snug text-[var(--text-primary)] group-hover:opacity-80 transition-colors truncate">${escapeHtml(subj.name)}</div>
+                <div class="text-[11px] text-[var(--text-secondary)] truncate">${escapeHtml(subj.teacher)}</div>
+              </div>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">${liveBadge}${halfBadge}</div>
+          </div>
+
+          <div class="flex items-center gap-1 pt-0.5">
+            ${linkBtnHtml}
+            ${url ? `<button type="button" data-action="copy-link" data-subject="${subjectId}" title="Копіювати посилання"
+              class="w-6 h-6 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] transition-all shrink-0">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+            </button>` : ''}
+            ${subj.platform === 'dynamic' && url ? `<button type="button" data-action="edit-link" data-subject="${subjectId}" title="Оновити змінне посилання"
+              class="w-6 h-6 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--accent-ochre-soft)] hover:text-[var(--accent-ochre)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] transition-all shrink-0">
+              <i data-lucide="pencil" class="w-3 h-3"></i>
+            </button>` : ''}
+            ${books.length === 1 ? `<a href="${escapeHtml(getBookViewUrl(books[0]))}" target="_blank" rel="noopener noreferrer" title="Відкрити підручник у Google Диску"
+              class="w-6 h-6 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] transition-all shrink-0">
+              <i data-lucide="book-open" class="w-3 h-3"></i>
+            </a>` : books.length > 1 ? `<button type="button" data-action="open-reader" data-subject="${subjectId}" data-book-idx="0" title="Обрати підручник (${books.length})"
+              class="w-6 h-6 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] transition-all shrink-0">
+              <i data-lucide="book-open" class="w-3 h-3"></i>
+            </button>` : ''}
+            <button type="button" data-action="open-notes" data-subject="${subjectId}" title="Нотатки та ДЗ"
+              class="relative w-6 h-6 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--accent-plum-soft)] hover:text-[var(--accent-plum)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] transition-all shrink-0">
+              <i data-lucide="sticky-note" class="w-3 h-3"></i>
+              ${notesCount > 0 ? `<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[var(--accent-plum)] text-[9px] font-bold text-white flex items-center justify-center">${notesCount}</span>` : ''}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBookCellCard(subjectId, opts = {}) {
+      const subj = SUBJECTS[subjectId];
+      const books = getSubjectBooks(subjectId);
+      const matched = matchesFilter(subjectId);
+      const filterOn = isFilterActive();
+
+      let halfDimmed = false;
+      if (opts.half && state.weekMode !== 'both' && state.weekMode !== opts.half) {
+        halfDimmed = true;
+      }
+
+      const cardClasses = [
+        'lesson-card p-2.5 flex flex-col gap-2',
+        opts.isLive ? 'is-live' : '',
+        (filterOn && !matched) || halfDimmed ? 'dimmed' : '',
+        (filterOn && matched && !halfDimmed) ? 'highlighted' : ''
+      ].filter(Boolean).join(' ');
+
+      const halfBadge = opts.altId
+        ? `<button type="button" data-action="toggle-blink" title="Мигалка: перемкнути на «${escapeHtml(SUBJECTS[opts.altId].name)}» (інший тиждень)"
+            class="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-md btn-dynamic transition-all shrink-0">
+            <i data-lucide="arrow-left-right" class="w-2.5 h-2.5"></i>
+            <span>${escapeHtml(getShortAltName(opts.altId))}</span>
+          </button>`
+        : '';
+
+      let booksListHtml = '';
+      if (books.length > 0) {
+        booksListHtml = `<div class="flex flex-col gap-1.5">` + books.map((b, idx) => `
+          <div class="flex items-center gap-1">
+            <a href="${escapeHtml(getBookViewUrl(b))}" target="_blank" rel="noopener noreferrer" title="Відкрити у Google Диску: ${escapeHtml(b.title)}"
+              class="flex-1 min-w-0 inline-flex items-center justify-between gap-1 px-2 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] text-[11px] font-semibold text-left transition-all">
+              <span class="inline-flex items-center gap-1.5 min-w-0">
+                <i data-lucide="${b.type === 'gdoc' ? 'file-text' : 'book-open'}" class="w-3 h-3 shrink-0" style="color:${subj.color};"></i>
+                <span class="truncate">${escapeHtml(b.label)}</span>
+              </span>
+              <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-60 shrink-0"></i>
+            </a>
+            <a href="${escapeHtml(getBookDownloadUrl(b))}" target="_blank" rel="noopener noreferrer" title="Завантажити файл"
+              class="w-6 h-6 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] transition-all shrink-0">
+              <i data-lucide="download" class="w-3 h-3"></i>
+            </a>
+          </div>
+        `).join('') + `</div>`;
+      } else if (subj.practical) {
+        booksListHtml = `<div class="text-[11px] text-[var(--text-muted)] px-2 py-1.5 rounded-lg bg-[var(--bg-elevated)]/60 border border-dashed border-[var(--border-subtle)] flex items-center gap-1.5">
+          <i data-lucide="activity" class="w-3 h-3 text-rose-400"></i>
+          <span>Практичний урок</span>
+        </div>`;
+      } else {
+        booksListHtml = `<button type="button" data-action="add-book" data-subject="${subjectId}"
+          class="w-full inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg bg-[var(--bg-elevated)]/70 hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-dashed border-[var(--border-strong)] text-[11px] font-semibold text-[var(--text-secondary)] transition-all">
+          <i data-lucide="plus-circle" class="w-3 h-3"></i>
+          <span>Додати підручник</span>
+        </button>`;
+      }
+
+      return `
+        <div class="${cardClasses}" style="border-left: 3px solid ${subj.color};">
+          <div class="flex items-start justify-between gap-1.5">
+            <button type="button" data-action="highlight-subject" data-subject="${subjectId}"
+              class="text-left group flex items-center gap-2 min-w-0 flex-1">
+              <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0" style="background:${subj.color}22; color:${subj.color};">
+                <i data-lucide="${subj.icon}" class="w-3.5 h-3.5"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold leading-snug text-[var(--text-primary)] group-hover:opacity-80 transition-colors truncate">${escapeHtml(subj.name)}</div>
+                <div class="text-[10px] text-[var(--text-muted)]">${books.length > 0 ? `${books.length} ${books.length === 1 ? 'файл' : 'файли'}` : (subj.practical ? 'Без книги' : 'Немає в папці')}</div>
+              </div>
+            </button>
+            ${halfBadge}
+          </div>
+          ${booksListHtml}
+        </div>
+      `;
+    }
+
+    function renderWeeklyTable(mode) {
+      const live = getLiveSchoolState();
+      const todayDayIdx = live.clock.dayOfWeek >= 1 && live.clock.dayOfWeek <= 5 ? live.clock.dayOfWeek - 1 : -1;
+
+      const headerCols = DAYS.map((d, idx) => {
+        const isToday = idx === todayDayIdx;
+        return `<th class="${isToday ? 'today-col' : ''}">
+          <div class="flex items-center justify-center gap-2">
+            <span>${d.name}</span>
+            ${isToday ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full text-[#fffdf8]" style="background: var(--accent-primary);">Сьогодні</span>' : ''}
+          </div>
+        </th>`;
+      }).join('');
+
+      const rowsHtml = BELL_SCHEDULE.map((bell, rowIdx) => {
+        const isCurrentRow = live.mode === 'lesson' && live.activeLessonIdx === rowIdx;
+        const timeCell = `
+          <td class="time-col">
+            <div class="h-full min-h-[82px] rounded-xl px-2.5 py-2.5 flex flex-col justify-center items-center text-center bg-[var(--table-header)] border ${isCurrentRow ? 'border-[var(--accent-primary)]' : 'border-[var(--border-subtle)]'}">
+              <span class="text-xs font-extrabold ${isCurrentRow ? 'text-[var(--accent-primary)]' : 'text-[var(--text-primary)]'}">${bell.num} урок</span>
+              <span class="font-mono-num text-[11px] text-[var(--text-secondary)] mt-0.5">${bell.start}–${bell.end}</span>
+              ${bell.breakAfter === 20 ? '<span class="mt-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded btn-dynamic">Перерва 20 хв</span>' : ''}
+            </div>
+          </td>
+        `;
+
+        const dayCells = DAYS.map((_, dayIdx) => {
+          const cell = SCHEDULE_GRID[rowIdx][dayIdx];
+          const isToday = dayIdx === todayDayIdx;
+          const isLiveCell = live.mode === 'lesson' && live.activeLessonIdx === rowIdx && live.dayIdx === dayIdx;
+
+          if (!cell) {
+            return `<td class="${isToday ? 'today-col-cell' : ''}">
+              <div class="h-full min-h-[82px] rounded-xl border border-dashed border-[var(--border-subtle)]/60 flex items-center justify-center text-[11px] text-[var(--text-muted)]/50 select-none">—</div>
+            </td>`;
+          }
+
+          if (typeof cell === 'string') {
+            const card = mode === 'schedule'
+              ? renderLessonItemCard(cell, { isLive: isLiveCell })
+              : renderBookCellCard(cell, { isLive: isLiveCell });
+            return `<td class="${isToday ? 'today-col-cell' : ''}">${card}</td>`;
+          }
+
+          // Alternating-week cell ("Мигалка"): show active week's subject with inline switch button
+          const isDen = state.weekMode === 'den';
+          const activeId = isDen ? cell.den : cell.num;
+          const altId = isDen ? cell.num : cell.den;
+          const activeCard = mode === 'schedule'
+            ? renderLessonItemCard(activeId, { isLive: isLiveCell, half: state.weekMode, altId })
+            : renderBookCellCard(activeId, { isLive: isLiveCell, half: state.weekMode, altId });
+
+          return `<td class="${isToday ? 'today-col-cell' : ''}">${activeCard}</td>`;
+        }).join('');
+
+        return `<tr>${timeCell}${dayCells}</tr>`;
+      }).join('');
+
+      return `
+        <div class="animate-enter glass-panel table-scroll-wrap rounded-2xl p-2 sm:p-3 overflow-x-auto">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th class="time-col">Урок / Час</th>
+                ${headerCols}
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderDayFocusView() {
+      const live = getLiveSchoolState();
+      const dayIdx = state.selectedDay - 1;
+
+      const dayPills = DAYS.map(d => {
+        const active = d.id === state.selectedDay;
+        const isToday = live.clock.dayOfWeek === d.id;
+        return `<button type="button" data-action="select-day" data-day="${d.id}"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${active ? 'btn-acad-primary shadow-sm' : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)] hover:text-[var(--text-primary)]'}">
+          <span>${d.name}</span>
+          ${isToday ? `<span class="w-2 h-2 rounded-full ${active ? 'bg-white' : 'bg-[var(--accent-primary)]'}"></span>` : ''}
+        </button>`;
+      }).join('');
+
+      const timelineItems = BELL_SCHEDULE.map((bell, rowIdx) => {
+        const cell = SCHEDULE_GRID[rowIdx][dayIdx];
+        if (!cell) return '';
+        const isLiveCell = live.mode === 'lesson' && live.activeLessonIdx === rowIdx && live.dayIdx === dayIdx;
+        const isDen = state.weekMode === 'den';
+        const cardsHtml = typeof cell === 'string'
+          ? renderLessonItemCard(cell, { isLive: isLiveCell })
+          : renderLessonItemCard(isDen ? cell.den : cell.num, { isLive: isLiveCell, half: state.weekMode, altId: isDen ? cell.num : cell.den });
+
+        return `
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch">
+            <div class="sm:w-32 shrink-0 rounded-2xl p-3 bg-[var(--bg-surface)] border ${isLiveCell ? 'border-emerald-500/60' : 'border-[var(--border-subtle)]'} flex sm:flex-col items-center justify-between sm:justify-center text-center">
+              <span class="text-xs font-extrabold ${isLiveCell ? 'text-[var(--accent-primary)]' : 'text-[var(--text-primary)]'}">${bell.num} урок</span>
+              <span class="font-mono-num text-xs text-[var(--text-secondary)]">${bell.start} – ${bell.end}</span>
+              ${bell.breakAfter === 20 ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded btn-dynamic">20 хв перерва</span>' : ''}
+            </div>
+            <div class="flex-1">${cardsHtml}</div>
+          </div>
+        `;
+      }).filter(Boolean).join('');
+
+      return `
+        <div class="animate-enter flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-2">${dayPills}</div>
+          <div class="flex flex-col gap-3">${timelineItems}</div>
+        </div>
+      `;
+    }
+
+    function renderBooksShelfView() {
+      const subjectList = Object.values(SUBJECTS);
+      const cardsHtml = subjectList.map((subj, idx) => {
+        const books = getSubjectBooks(subj.id);
+        const matched = matchesFilter(subj.id);
+        if (isFilterActive() && !matched) return '';
+
+        const booksButtons = books.length > 0
+          ? books.map((b, bIdx) => `
+              <div class="flex items-center gap-1.5">
+                <a href="${escapeHtml(getBookViewUrl(b))}" target="_blank" rel="noopener noreferrer" title="Відкрити у Google Диску: ${escapeHtml(b.title)}"
+                  class="flex-1 min-w-0 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] text-xs font-semibold transition-all">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="${b.type === 'gdoc' ? 'file-text' : 'book-open'}" class="w-3.5 h-3.5 shrink-0" style="color:${subj.color};"></i>
+                    <span class="truncate">${escapeHtml(b.label)}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)] shrink-0">
+                    <span>${escapeHtml((b.meta || '').split('•').pop().trim())}</span>
+                    <i data-lucide="external-link" class="w-3 h-3 opacity-70"></i>
+                  </span>
+                </a>
+                <a href="${escapeHtml(getBookDownloadUrl(b))}" target="_blank" rel="noopener noreferrer" title="Завантажити"
+                  class="w-9 h-9 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] transition-all shrink-0">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            `).join('')
+          : subj.practical
+            ? `<div class="text-xs text-[var(--text-muted)] px-3 py-2.5 rounded-xl bg-[var(--bg-elevated)]/60 border border-dashed border-[var(--border-subtle)]">Практичний предмет — електронний підручник не потрібен</div>`
+            : `<button type="button" data-action="add-book" data-subject="${subj.id}"
+                class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-dashed border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] transition-all">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Додати посилання на підручник</span>
+              </button>`;
+
+        return `
+          <div class="book-shelf-card p-4 flex flex-col gap-3.5 animate-enter" style="animation-delay: ${Math.min(idx * 25, 280)}ms;">
+            <div class="flex items-center gap-3.5">
+              <div class="book-spine w-14 h-20 bg-gradient-to-br ${subj.gradient} flex flex-col items-center justify-center text-white shrink-0 p-2">
+                <i data-lucide="${subj.icon}" class="w-6 h-6"></i>
+                <span class="text-[9px] font-extrabold uppercase tracking-wider mt-1 opacity-90">10 кл</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-sm font-extrabold text-[var(--text-primary)] leading-snug">${escapeHtml(subj.name)}</h3>
+                <p class="text-xs text-[var(--text-secondary)] mt-0.5">${escapeHtml(subj.teacher)}</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:${subj.color}20; color:${subj.color};">
+                    ${books.length > 0 ? `${books.length} ${books.length === 1 ? 'матеріал' : 'матеріали'}` : (subj.practical ? 'Практика' : 'Немає у папці')}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2 mt-auto">
+              ${booksButtons}
+            </div>
+          </div>
+        `;
+      }).filter(Boolean).join('');
+
+      return `
+        <div class="flex flex-col gap-4">
+          <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+              <i data-lucide="library" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+              <span>Усі <strong>19 файлів</strong> синхронізовано з Google Диском (папка <strong>«10-Б клас»</strong> + підручник з фізики). Натисніть на книгу, щоб відкрити її у Google Диску, або завантажте PDF.</span>
+            </div>
+            <a href="${DRIVE_FOLDER_URL}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-acad-primary text-xs font-semibold transition-all shrink-0">
+              <span>Відкрити всю папку</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            ${cardsHtml || '<div class="col-span-full text-center py-12 text-sm text-[var(--text-secondary)]">Нічого не знайдено за вашим запитом.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMainContent() {
+      const container = document.getElementById('mainContent');
+      const subViewGridBtn = document.getElementById('subViewGridBtn');
+      const subViewAltBtn = document.getElementById('subViewAltBtn');
+      const subViewGridLabel = document.getElementById('subViewGridLabel');
+      const subViewAltLabel = document.getElementById('subViewAltLabel');
+
+      // Update sub-view buttons labels & active styling
+      if (state.activeTab === 'schedule') {
+        subViewGridLabel.textContent = 'Таблиця тижня';
+        subViewAltLabel.textContent = 'Фокус дня';
+        const isGrid = state.scheduleView === 'grid';
+        subViewGridBtn.className = `flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${isGrid ? 'chip-acad-active' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`;
+        subViewAltBtn.className = `flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${!isGrid ? 'chip-acad-active' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`;
+        container.innerHTML = isGrid ? renderWeeklyTable('schedule') : renderDayFocusView();
+      } else {
+        subViewGridLabel.textContent = 'За розкладом';
+        subViewAltLabel.textContent = 'Книжкова полиця';
+        const isGrid = state.booksView === 'grid';
+        subViewGridBtn.className = `flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${isGrid ? 'chip-acad-active' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`;
+        subViewAltBtn.className = `flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${!isGrid ? 'chip-acad-active' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`;
+        container.innerHTML = isGrid ? renderWeeklyTable('books') : renderBooksShelfView();
+      }
+
+      // Highlight filter indicator
+      const activeFilterWrap = document.getElementById('activeFilterWrap');
+      if (state.highlightedSubject) {
+        activeFilterWrap.classList.remove('hidden');
+        activeFilterWrap.classList.add('inline-flex');
+        document.getElementById('activeFilterName').textContent = SUBJECTS[state.highlightedSubject].name;
+      } else {
+        activeFilterWrap.classList.add('hidden');
+        activeFilterWrap.classList.remove('inline-flex');
+      }
+
+      if (window.lucide) lucide.createIcons({ nodes: [container, subViewAltBtn] });
+    }
+
+    // =========================================================
+    // 7. MODALS: BOOK READER, DYNAMIC LINK / CUSTOM BOOK, NOTES
+    // =========================================================
+    function openReaderModal(subjectId) {
+      const subj = SUBJECTS[subjectId];
+      const books = getSubjectBooks(subjectId);
+      if (!subj || books.length === 0) {
+        showToast('Для цього предмету ще немає файлу підручника', 'warn');
+        return;
+      }
+      const modal = document.getElementById('readerModal');
+      const iconBox = document.getElementById('readerIconBox');
+      if (iconBox) {
+        iconBox.className = `w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-gradient-to-br ${subj.gradient}`;
+        iconBox.innerHTML = `<i data-lucide="${subj.icon}" class="w-5 h-5"></i>`;
+      }
+      const titleEl = document.getElementById('readerModalTitle');
+      const subEl = document.getElementById('readerModalSubtitle');
+      if (titleEl) titleEl.textContent = subj.name;
+      if (subEl) subEl.textContent = `${subj.teacher} • ${books.length} ${books.length === 1 ? 'файл' : 'файли'} у Google Диску`;
+
+      const listEl = document.getElementById('readerBooksList');
+      if (listEl) {
+        listEl.innerHTML = books.map(b => `
+          <div class="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-[var(--text-primary)]">${escapeHtml(b.label)}</div>
+                <div class="text-xs text-[var(--text-secondary)] truncate">${escapeHtml(b.title)}</div>
+                ${b.meta ? `<div class="text-[11px] text-[var(--text-muted)] mt-0.5">${escapeHtml(b.meta)}</div>` : ''}
+              </div>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md chip-acad-active shrink-0">${b.type === 'gdoc' ? 'Google Doc' : 'PDF'}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="${escapeHtml(getBookViewUrl(b))}" target="_blank" rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl btn-acad-primary text-xs font-bold transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Відкрити у Google Диску</span>
+              </a>
+              <a href="${escapeHtml(getBookDownloadUrl(b))}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-primary)] transition-all">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Завантажити</span>
+              </a>
+            </div>
+          </div>
+        `).join('');
+      }
+      if (modal) {
+        modal.classList.add('open');
+        if (window.lucide) lucide.createIcons({ nodes: [modal] });
+      }
+    }
+
+    function closeReaderModal() {
+      const modal = document.getElementById('readerModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function openLinkModal(subjectId, mode = 'lesson') {
+      const subj = SUBJECTS[subjectId];
+      state.modalContext = { subjectId, mode };
+      const modal = document.getElementById('linkModal');
+      const titleWrap = document.getElementById('linkTitleFieldWrap');
+      const urlInput = document.getElementById('customUrlInput');
+      const titleInput = document.getElementById('customBookTitleInput');
+      const clearBtn = document.getElementById('clearCustomUrlBtn');
+
+      if (mode === 'book') {
+        document.getElementById('linkModalBadge').textContent = 'Додати електронний підручник';
+        document.getElementById('linkModalTitle').textContent = subj.name;
+        document.getElementById('linkModalDesc').textContent = 'Вставте посилання на Google Диск або PDF-файл, щоб відкривати книгу прямо на сайті.';
+        titleWrap.classList.remove('hidden');
+        titleWrap.classList.add('flex');
+        titleInput.value = `${subj.name} 10 клас`;
+        urlInput.value = '';
+        urlInput.placeholder = 'https://drive.google.com/file/d/...';
+        clearBtn.classList.add('hidden');
+      } else {
+        document.getElementById('linkModalBadge').textContent = subj.platform === 'dynamic' ? 'Змінне посилання на урок' : 'Посилання на урок';
+        document.getElementById('linkModalTitle').textContent = `${subj.name} (${subj.teacher})`;
+        document.getElementById('linkModalDesc').textContent = 'Збережіть актуальне посилання Zoom або Google Meet — воно збережеться у браузері для швидкого входу.';
+        titleWrap.classList.add('hidden');
+        titleWrap.classList.remove('flex');
+        urlInput.value = state.customLinks[subjectId] || subj.url || '';
+        urlInput.placeholder = 'https://meet.google.com/... або https://us05web.zoom.us/...';
+        clearBtn.classList.toggle('hidden', !state.customLinks[subjectId]);
+      }
+
+      modal.classList.add('open');
+      setTimeout(() => urlInput.focus(), 100);
+    }
+
+    function closeLinkModal() {
+      document.getElementById('linkModal').classList.remove('open');
+      state.modalContext = null;
+    }
+
+    function openNotesModal(subjectId) {
+      state.modalContext = { subjectId, mode: 'notes' };
+      const subj = SUBJECTS[subjectId];
+      document.getElementById('notesModalTitle').textContent = `${subj.name} • ${subj.teacher}`;
+      renderNotesList(subjectId);
+      document.getElementById('notesModal').classList.add('open');
+      setTimeout(() => document.getElementById('newNoteInput').focus(), 100);
+    }
+
+    function closeNotesModal() {
+      document.getElementById('notesModal').classList.remove('open');
+      state.modalContext = null;
+    }
+
+    function linkifyNoteText(text) {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/(https?:\/\/[^\s<]+)/g, (url) =>
+        `<a href="${url}" target="_blank" rel="noopener noreferrer" class="underline font-semibold break-all hover:opacity-80" style="color: var(--accent-ink);">${url}</a>`
+      );
+    }
+
+    function renderNotesList(subjectId) {
+      const list = state.notes[subjectId] || [];
+      const container = document.getElementById('notesListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-6 text-xs text-[var(--text-muted)]">Поки немає записів. Додайте домашнє завдання або важливу нотатку вище.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(n => {
+        const filesHtml = Array.isArray(n.files) && n.files.length > 0
+          ? `<div class="mt-2 pl-6 flex flex-wrap gap-1.5">` + n.files.map(f => `
+              <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all hover:opacity-85"
+                style="background: var(--accent-plum-soft); color: var(--accent-plum); border-color: var(--border-subtle);">
+                <i data-lucide="paperclip" class="w-3 h-3 shrink-0"></i>
+                <span class="truncate max-w-[260px]">${escapeHtml(f.name)}</span>
+                <i data-lucide="download" class="w-3 h-3 shrink-0 opacity-75"></i>
+              </a>
+            `).join('') + `</div>`
+          : '';
+        return `
+        <div class="flex flex-col px-3 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
+          <div class="flex items-start justify-between gap-2">
+            <button type="button" data-action="toggle-note" data-subject="${subjectId}" data-note-id="${n.id}"
+              class="flex items-start gap-2.5 text-left flex-1 min-w-0">
+              <span class="mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-all ${n.done ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[#fffdf8]' : 'border-[var(--border-strong)]'}">
+                ${n.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+              </span>
+              <span class="text-xs leading-relaxed break-words ${n.done ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-primary)]'}">${linkifyNoteText(n.text)}</span>
+            </button>
+            <button type="button" data-action="delete-note" data-subject="${subjectId}" data-note-id="${n.id}"
+              class="w-7 h-7 rounded-lg hover:bg-rose-500/20 hover:text-rose-400 flex items-center justify-center text-[var(--text-muted)] shrink-0">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          ${filesHtml}
+        </div>
+      `;
+      }).join('');
+      if (window.lucide) lucide.createIcons({ nodes: [container] });
+    }
+
+    // =========================================================
+    // 8. UI SYNC & EVENT LISTENERS
+    // =========================================================
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const btn = document.getElementById('themeToggleBtn');
+      btn.innerHTML = `<i data-lucide="${state.theme === 'dark' ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+      if (window.lucide) lucide.createIcons({ nodes: [btn] });
+    }
+
+    function applySoundIcon() {
+      const btn = document.getElementById('soundToggleBtn');
+      btn.innerHTML = `<i data-lucide="${state.soundEnabled ? 'bell-ring' : 'bell-off'}" class="w-4 h-4 ${state.soundEnabled ? 'text-[var(--accent-ochre)]' : ''}"></i>`;
+      if (window.lucide) lucide.createIcons({ nodes: [btn] });
+    }
+
+    function applyWeekButtons() {
+      const labelEl = document.getElementById('blinkWeekLabel');
+      const tagEl = document.getElementById('blinkWeekTag');
+      if (!labelEl || !tagEl) return;
+      const realParity = getCurrentRealWeekParity();
+      const isRealWeek = state.weekMode === realParity;
+      if (state.weekMode === 'num') {
+        labelEl.textContent = 'Вт: Англійська • Пт: Інформатика';
+      } else {
+        labelEl.textContent = 'Вт: Хімія • Пт: Фін. грамотність';
+      }
+      tagEl.textContent = isRealWeek ? 'Цей тиждень' : 'Інший тиждень';
+      tagEl.className = `text-[10px] font-bold px-1.5 py-0.5 rounded-md ${isRealWeek ? 'chip-acad-active' : 'btn-dynamic'}`;
+    }
+
+    function toggleBlinkWeek() {
+      state.weekMode = state.weekMode === 'num' ? 'den' : 'num';
+      applyWeekButtons();
+      lastHeroStaticKey = '';
+      renderMainContent();
+      updateLiveHero();
+      const msg = state.weekMode === 'num'
+        ? 'Мигалка: Вт — Англійська, Пт — Інформатика'
+        : 'Мигалка: Вт — Хімія, Пт — Фінансова грамотність';
+      showToast(msg, 'info');
+    }
+
+    function switchMainTab(tab) {
+      state.activeTab = tab;
+      const wrap = document.getElementById('mainTabWrap');
+      wrap.setAttribute('data-active', tab);
+      const tSched = document.getElementById('tabSchedule');
+      const tBooks = document.getElementById('tabBooks');
+      tSched.setAttribute('aria-selected', String(tab === 'schedule'));
+      tBooks.setAttribute('aria-selected', String(tab === 'books'));
+      tSched.classList.toggle('text-white', tab === 'schedule');
+      tSched.classList.toggle('text-[var(--text-secondary)]', tab !== 'schedule');
+      tBooks.classList.toggle('text-white', tab === 'books');
+      tBooks.classList.toggle('text-[var(--text-secondary)]', tab !== 'books');
+      renderMainContent();
+    }
+
+    function initEvents() {
+      // Main tabs
+      document.getElementById('tabSchedule').addEventListener('click', () => switchMainTab('schedule'));
+      document.getElementById('tabBooks').addEventListener('click', () => switchMainTab('books'));
+
+      // Sub-views
+      document.getElementById('subViewGridBtn').addEventListener('click', () => {
+        if (state.activeTab === 'schedule') state.scheduleView = 'grid';
+        else state.booksView = 'grid';
+        renderMainContent();
+      });
+      document.getElementById('subViewAltBtn').addEventListener('click', () => {
+        if (state.activeTab === 'schedule') state.scheduleView = 'day';
+        else state.booksView = 'shelf';
+        renderMainContent();
+      });
+
+      // Week mode switcher
+      document.querySelectorAll('.week-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.weekMode = btn.dataset.week;
+          savePersistedState();
+          applyWeekButtons();
+          lastRenderedLiveKey = '';
+          updateLiveHero();
+          renderMainContent();
+        });
+      });
+
+      // Theme & Sound
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        savePersistedState();
+        applyTheme();
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        savePersistedState();
+        applySoundIcon();
+        if (state.soundEnabled) {
+          playBellChime();
+          showToast('Звуковий дзвінок увімкнено', 'success');
+        } else {
+          showToast('Звуковий дзвінок вимкнено', 'info');
+        }
+      });
+
+
+
+      // Alternating week ("Мигалка") toolbar button
+      const blinkBtn = document.getElementById('blinkWeekToggleBtn');
+      if (blinkBtn) {
+        blinkBtn.addEventListener('click', toggleBlinkWeek);
+      }
+
+      // Search
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      let searchDebounceId = null;
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        clearTimeout(searchDebounceId);
+        searchDebounceId = setTimeout(renderMainContent, 120);
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderMainContent();
+      });
+
+      document.getElementById('clearSubjectFilterBtn').addEventListener('click', () => {
+        state.highlightedSubject = null;
+        renderMainContent();
+      });
+
+      // Global delegated click handler for dynamic elements
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+        const subjectId = target.dataset.subject;
+
+        if (action === 'toggle-blink') {
+          toggleBlinkWeek();
+          return;
+        }
+        if (action === 'open-reader' || action === 'switch-reader-book') {
+          openReaderModal(subjectId, Number(target.dataset.bookIdx || 0));
+        } else if (action === 'edit-link') {
+          openLinkModal(subjectId, 'lesson');
+        } else if (action === 'add-book') {
+          openLinkModal(subjectId, 'book');
+        } else if (action === 'copy-link') {
+          const url = getEffectiveLessonUrl(subjectId);
+          if (url) copyTextToClipboard(url, `Посилання (${SUBJECTS[subjectId].name}) скопійовано`);
+        } else if (action === 'open-notes') {
+          openNotesModal(subjectId);
+        } else if (action === 'highlight-subject') {
+          state.highlightedSubject = state.highlightedSubject === subjectId ? null : subjectId;
+          renderMainContent();
+        } else if (action === 'select-day') {
+          state.selectedDay = Number(target.dataset.day);
+          renderMainContent();
+        } else if (action === 'switch-books') {
+          switchMainTab('books');
+        } else if (action === 'toggle-note') {
+          const noteId = target.dataset.noteId;
+          const arr = state.notes[subjectId] || [];
+          const found = arr.find(n => n.id === noteId);
+          if (found) found.done = !found.done;
+          savePersistedState();
+          renderNotesList(subjectId);
+          renderMainContent();
+        } else if (action === 'delete-note') {
+          const noteId = target.dataset.noteId;
+          state.notes[subjectId] = (state.notes[subjectId] || []).filter(n => n.id !== noteId);
+          savePersistedState();
+          renderNotesList(subjectId);
+          renderMainContent();
+        }
+      });
+
+      // Modal close buttons & backdrop click (null-safe)
+      const bindById = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+      bindById('closeReaderBtn', 'click', closeReaderModal);
+      bindById('readerModal', 'click', (e) => {
+        if (e.target.id === 'readerModal') closeReaderModal();
+      });
+
+      bindById('closeLinkModalBtn', 'click', closeLinkModal);
+      bindById('cancelLinkModalBtn', 'click', closeLinkModal);
+      bindById('linkModal', 'click', (e) => {
+        if (e.target.id === 'linkModal') closeLinkModal();
+      });
+
+      bindById('clearCustomUrlBtn', 'click', () => {
+        if (!state.modalContext) return;
+        delete state.customLinks[state.modalContext.subjectId];
+        savePersistedState();
+        closeLinkModal();
+        lastRenderedLiveKey = '';
+        updateLiveHero();
+        renderMainContent();
+        showToast('Збережене посилання очищено', 'info');
+      });
+
+      bindById('linkModalForm', 'submit', (e) => {
+        e.preventDefault();
+        if (!state.modalContext) return;
+        const { subjectId, mode } = state.modalContext;
+        const url = document.getElementById('customUrlInput').value.trim();
+        if (!url) return;
+
+        if (mode === 'book') {
+          const label = document.getElementById('customBookTitleInput').value.trim() || 'Підручник';
+          if (!state.customBooks[subjectId]) state.customBooks[subjectId] = [];
+          state.customBooks[subjectId].push({
+            id: 'custom_' + Date.now(),
+            label,
+            title: label,
+            meta: 'Додано користувачем',
+            customUrl: url,
+            type: 'pdf'
+          });
+          showToast(`Підручник додано для «${SUBJECTS[subjectId].name}»`, 'success');
+        } else {
+          state.customLinks[subjectId] = url;
+          showToast(`Посилання для «${SUBJECTS[subjectId].name}» збережено`, 'success');
+        }
+        savePersistedState();
+        closeLinkModal();
+        lastRenderedLiveKey = '';
+        updateLiveHero();
+        renderMainContent();
+      });
+
+      bindById('closeNotesModalBtn', 'click', closeNotesModal);
+      bindById('notesModal', 'click', (e) => {
+        if (e.target.id === 'notesModal') closeNotesModal();
+      });
+
+      bindById('addNoteForm', 'submit', (e) => {
+        e.preventDefault();
+        if (!state.modalContext) return;
+        const { subjectId } = state.modalContext;
+        const input = document.getElementById('newNoteInput');
+        const text = input.value.trim();
+        if (!text) return;
+        if (!state.notes[subjectId]) state.notes[subjectId] = [];
+        state.notes[subjectId].unshift({ id: 'n_' + Date.now(), text, done: false });
+        input.value = '';
+        savePersistedState();
+        renderNotesList(subjectId);
+        renderMainContent();
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeReaderModal();
+          closeLinkModal();
+          closeNotesModal();
+          return;
+        }
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.key === '1') switchMainTab('schedule');
+        else if (e.key === '2') switchMainTab('books');
+        else if (e.key === '/') {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key.toLowerCase() === 't') {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          savePersistedState();
+          applyTheme();
+        }
+      });
+    }
+
+    // =========================================================
+    // 9. BOOTSTRAP
+    // =========================================================
+    async function syncHomeworkFromJson(manual = false) {
+      try {
+        if (window.location.protocol === 'file:') return;
+        const res = await fetch('./homework.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.notes || typeof data.notes !== 'object') return;
+
+        // Preserve user's done status for existing nz_* items and keep all personal notes
+        const doneMap = {};
+        Object.values(state.notes).forEach(arr => {
+          if (Array.isArray(arr)) {
+            arr.forEach(n => { if (n && n.id) doneMap[n.id] = Boolean(n.done); });
+          }
+        });
+
+        Object.keys(state.notes).forEach(subjId => {
+          if (Array.isArray(state.notes[subjId])) {
+            state.notes[subjId] = state.notes[subjId].filter(n => !String(n.id || '').startsWith('nz_'));
+          }
+        });
+
+        Object.entries(data.notes).forEach(([subjId, items]) => {
+          if (!Array.isArray(items)) return;
+          if (!Array.isArray(state.notes[subjId])) state.notes[subjId] = [];
+          items.forEach(item => {
+            state.notes[subjId].push({
+              id: item.id,
+              text: item.text,
+              files: Array.isArray(item.files) ? item.files : [],
+              done: Boolean(doneMap[item.id])
+            });
+          });
+        });
+
+        state.seededNzWeek = data.weekKey || NZ_WEEK_KEY;
+        savePersistedState();
+        renderMainContent();
+        if (state.modalContext && state.modalContext.mode === 'notes') {
+          renderNotesList(state.modalContext.subjectId);
+        }
+        if (manual) showToast('ДЗ оновлено з Нових знань', 'success');
+      } catch (e) {
+        // Offline or standalone Canvas preview: silently keep cached/built-in notes
+      }
+    }
+
+    function initApp() {
+      loadPersistedState();
+      state.weekMode = getCurrentRealWeekParity();
+      const d = new Date().getDay();
+      state.selectedDay = (d >= 1 && d <= 5) ? d : 1;
+
+      applyTheme();
+      applySoundIcon();
+      applyWeekButtons();
+      initEvents();
+      if (window.lucide) lucide.createIcons();
+      updateLiveHero();
+      renderMainContent();
+      syncHomeworkFromJson();
+
+      let heroTimerId = setInterval(updateLiveHero, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          clearInterval(heroTimerId);
+          heroTimerId = null;
+        } else {
+          updateLiveHero();
+          if (!heroTimerId) heroTimerId = setInterval(updateLiveHero, 1000);
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
