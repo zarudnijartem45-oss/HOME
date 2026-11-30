@@ -1,12 +1,4 @@
-#!/usr/bin/env python3 
-"""
-Автоматична синхронізація домашніх завдань із порталу Нові знання (nz.ua)
-у файл homework.json для сайту розкладу 10-Б класу.
-
-Логін і пароль передаються через змінні середовища NZ_LOGIN та NZ_PASSWORD
-(у GitHub Actions вони зберігаються зашифровано в GitHub Secrets).
-"""
-
+#!/usr/bin/env python3
 import hashlib
 import json
 import os
@@ -15,11 +7,10 @@ import sys
 from datetime import datetime, timezone
 from urllib.parse import urljoin
 
-import requests
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://nz.ua"
-LOGIN_URL = f"{BASE_URL}/login"
 DIARY_URL = f"{BASE_URL}/schedule/diary"
 OUTPUT_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "homework.json")
 
@@ -46,7 +37,7 @@ SUBJECT_MAP = [
 ]
 
 
-def map_subject_id(name: str) -> str | None:
+def map_subject_id(name: str):
     low = name.strip().lower()
     for needle, subj_id in SUBJECT_MAP:
         if needle in low:
@@ -59,61 +50,17 @@ def make_note_id(subj_id: str, date_label: str, text: str) -> str:
     return f"nz_{subj_id}_{digest}"
 
 
-def login(session: requests.Session, username: str, password: str) -> None:
-    resp = session.get(BASE_URL + "/", timeout=30)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    pwd_input = soup.find("input", {"type": "password"})
-    form = pwd_input.find_parent("form") if pwd_input else None
-    action = urljoin(BASE_URL, form["action"]) if (form and form.has_attr("action")) else LOGIN_URL
-
-    payload = {}
-    if form:
-        for inp in form.find_all("input"):
-            name = inp.get("name")
-            if not name:
-                continue
-            inp_type = (inp.get("type") or "text").lower()
-            if inp_type == "hidden":
-                payload[name] = inp.get("value", "")
-            elif inp_type == "password":
-                payload[name] = password
-            elif inp_type in ("text", "email") and "login" in name.lower() or inp_type in ("text", "email"):
-                payload[name] = username
-            elif inp_type == "checkbox":
-                payload[name] = "1"
-    else:
-        payload = {"LoginForm[login]": username, "LoginForm[password]": password, "LoginForm[rememberMe]": "1"}
-
-    post_resp = session.post(
-        action,
-        data=payload,
-        headers={"Referer": BASE_URL + "/"},
-        timeout=30,
-        allow_redirects=True,
-    )
-    post_resp.raise_for_status()
-
-def parse_hometask_detail(session: requests.Session, detail_url: str) -> tuple[str, list[dict]]:
-    resp = session.get(detail_url, timeout=30)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    files = []
-    seen_urls = set()
+def parse_detail_html(html: str):
+    soup = BeautifulSoup(html, "html.parser")
+    files, seen_urls = [], set()
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
         if "/uploaded/" in href:
             full_url = urljoin(BASE_URL, href)
             if full_url not in seen_urls:
                 seen_urls.add(full_url)
-                files.append({
-                    "name": a.get_text(" ", strip=True) or "Файл до ДЗ",
-                    "url": full_url,
-                })
+                files.append({"name": a.get_text(" ", strip=True) or "Файл до ДЗ", "url": full_url})
 
-    # Extract main homework description block (fallback to cleaned page text near "Домашнє завдання")
     detail_text = ""
     for sel in [".hometask-text", ".dz-text", ".task-content", ".card-body", "main"]:
         block = soup.select_one(sel)
@@ -122,83 +69,7 @@ def parse_hometask_detail(session: requests.Session, detail_url: str) -> tuple[s
             if len(text) > 15:
                 detail_text = text
                 break
-
     return detail_text, files
-
-
-def parse_diary(session: requests.Session) -> dict[str, list[dict]]:
-    resp = session.get(DIARY_URL, timeout=30)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    notes: dict[str, list[dict]] = {}
-    seen_keys: set[tuple[str, str]] = set()
-
-    # Iterate through day blocks/tables in nz.ua diary
-    day_headers = soup.find_all(["h2", "h3", "h4", "div"], class_=re.compile(r"(day|date|diary-day)", re.I))
-    tables = soup.find_all("table")
-
-    for idx, table in enumerate(tables):
-        date_label = ""
-        prev = table.find_previous(["h2", "h3", "h4", "th", "div"])
-        if prev:
-            raw_date = re.sub(r"\s+", " ", prev.get_text(" ", strip=True))
-            if len(raw_date) <= 40:
-                date_label = raw_date
-
-        for row in table.find_all("tr"):
-            cells = row.find_all("td")
-            if len(cells) < 2:
-                continue
-
-            # Detect subject name
-            subj_id = None
-            for cell in cells[:3]:
-                candidate = map_subject_id(cell.get_text(" ", strip=True))
-                if candidate:
-                    subj_id = candidate
-                    break
-            if not subj_id:
-                continue
-
-            # Look for hometask detail link inside the row
-            hw_link = row.find("a", href=re.compile(r"hometask/add-answer", re.I))
-            files: list[dict] = []
-            hw_text = ""
-
-            if hw_link and hw_link.get("href"):
-                detail_url = urljoin(BASE_URL, hw_link["href"])
-                try:
-                    detail_text, files = parse_hometask_detail(session, detail_url)
-                    hw_text = detail_text
-                except Exception:
-                    pass
-
-            if not hw_text:
-                # Fallback to the diary row's homework column text
-                row_texts = [re.sub(r"\s+", " ", c.get_text(" ", strip=True)) for c in cells]
-                longest = max(row_texts[1:], key=len, default="")
-                if len(longest) > 8 and map_subject_id(longest) is None:
-                    hw_text = longest
-
-            hw_text = re.sub(r"\s+", " ", hw_text).strip()
-            if not hw_text and not files:
-                continue
-
-            prefix = f"[{date_label}] " if date_label else ""
-            full_text = f"{prefix}{hw_text}" if hw_text else f"{prefix}Див. прикріплений файл"
-            dedup_key = (subj_id, full_text[:120])
-            if dedup_key in seen_keys:
-                continue
-            seen_keys.add(dedup_key)
-
-            notes.setdefault(subj_id, []).append({
-                "id": make_note_id(subj_id, date_label, full_text),
-                "text": full_text,
-                "files": files,
-            })
-
-    return notes
 
 
 def main() -> int:
@@ -208,18 +79,105 @@ def main() -> int:
         print("ERROR: NZ_LOGIN або NZ_PASSWORD не задані.", file=sys.stderr)
         return 1
 
-    session = requests.Session()
-    session.headers.update({
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
-        "Accept-Language": "uk-UA,uk;q=0.9,en;q=0.8",
-    })
+    notes = {}
+    seen_keys = set()
 
-    login(session, username, password)
-    notes = parse_diary(session)
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(locale="uk-UA")
+        page = context.new_page()
+
+        page.goto(BASE_URL + "/", wait_until="domcontentloaded", timeout=45000)
+
+        # Open login modal if password field is hidden
+        pwd_loc = page.locator('input[type="password"]').first
+        if not pwd_loc.is_visible():
+            login_btn = page.locator("text=Увійти").first
+            if login_btn.count() > 0:
+                login_btn.click()
+                page.wait_for_timeout(800)
+
+        login_input = page.locator('input[name*="login"], input[name*="Login"], input[type="text"]').first
+        login_input.fill(username)
+        pwd_loc.fill(password)
+
+        submit_btn = pwd_loc.locator("xpath=ancestor::form//button[@type='submit'] | ancestor::form//input[@type='submit']").first
+        if submit_btn.count() > 0:
+            submit_btn.click()
+        else:
+            pwd_loc.press("Enter")
+
+        page.wait_for_load_state("networkidle", timeout=30000)
+        page.goto(DIARY_URL, wait_until="networkidle", timeout=45000)
+
+        diary_html = page.content()
+        if "Увійти до кабінету" in diary_html and "/schedule/diary" not in page.url:
+            print(f"ERROR: не вдалося увійти в кабінет (поточний URL: {page.url})", file=sys.stderr)
+            browser.close()
+            return 1
+
+        soup = BeautifulSoup(diary_html, "html.parser")
+        for table in soup.find_all("table"):
+            date_label = ""
+            prev = table.find_previous(["h2", "h3", "h4", "th", "div"])
+            if prev:
+                raw_date = re.sub(r"\s+", " ", prev.get_text(" ", strip=True))
+                if len(raw_date) <= 40:
+                    date_label = raw_date
+
+            for row in table.find_all("tr"):
+                cells = row.find_all("td")
+                if len(cells) < 2:
+                    continue
+
+                subj_id = None
+                for cell in cells[:3]:
+                    cand = map_subject_id(cell.get_text(" ", strip=True))
+                    if cand:
+                        subj_id = cand
+                        break
+                if not subj_id:
+                    continue
+
+                hw_link = row.find("a", href=re.compile(r"hometask/add-answer", re.I))
+                files, hw_text = [], ""
+
+                if hw_link and hw_link.get("href"):
+                    detail_url = urljoin(BASE_URL, hw_link["href"])
+                    try:
+                        page.goto(detail_url, wait_until="domcontentloaded", timeout=30000)
+                        hw_text, files = parse_detail_html(page.content())
+                    except Exception:
+                        pass
+
+                if not hw_text:
+                    row_texts = [re.sub(r"\s+", " ", c.get_text(" ", strip=True)) for c in cells]
+                    longest = max(row_texts[1:], key=len, default="")
+                    if len(longest) > 8 and map_subject_id(longest) is None:
+                        hw_text = longest
+
+                hw_text = re.sub(r"\s+", " ", hw_text).strip()
+                if not hw_text and not files:
+                    continue
+
+                prefix = f"[{date_label}] " if date_label else ""
+                full_text = f"{prefix}{hw_text}" if hw_text else f"{prefix}Див. прикріплений файл"
+                dedup_key = (subj_id, full_text[:120])
+                if dedup_key in seen_keys:
+                    continue
+                seen_keys.add(dedup_key)
+
+                notes.setdefault(subj_id, []).append({
+                    "id": make_note_id(subj_id, date_label, full_text),
+                    "text": full_text,
+                    "files": files,
+                })
+
+        browser.close()
 
     total = sum(len(v) for v in notes.values())
     if total == 0:
-        print("WARNING: не знайдено нових ДЗ на сторінці щоденника — залишаємо попередній homework.json без змін.")
+        print("WARNING: нових ДЗ не знайдено — залишаємо попередній homework.json.")
         return 0
 
     now = datetime.now(timezone.utc)
