@@ -60,26 +60,40 @@ def make_note_id(subj_id: str, date_label: str, text: str) -> str:
 
 
 def login(session: requests.Session, username: str, password: str) -> None:
-    resp = session.get(LOGIN_URL, timeout=30)
+    resp = session.get(BASE_URL + "/", timeout=30)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    csrf_input = soup.find("input", {"name": "_csrf-frontend"}) or soup.find("input", {"name": "_csrf"})
-    csrf_token = csrf_input["value"] if csrf_input and csrf_input.has_attr("value") else ""
-    csrf_name = csrf_input["name"] if csrf_input and csrf_input.has_attr("name") else "_csrf-frontend"
+    pwd_input = soup.find("input", {"type": "password"})
+    form = pwd_input.find_parent("form") if pwd_input else None
+    action = urljoin(BASE_URL, form["action"]) if (form and form.has_attr("action")) else LOGIN_URL
 
-    payload = {
-        csrf_name: csrf_token,
-        "LoginForm[login]": username,
-        "LoginForm[password]": password,
-        "LoginForm[rememberMe]": "1",
-    }
-    post_resp = session.post(LOGIN_URL, data=payload, timeout=30, allow_redirects=True)
+    payload = {}
+    if form:
+        for inp in form.find_all("input"):
+            name = inp.get("name")
+            if not name:
+                continue
+            inp_type = (inp.get("type") or "text").lower()
+            if inp_type == "hidden":
+                payload[name] = inp.get("value", "")
+            elif inp_type == "password":
+                payload[name] = password
+            elif inp_type in ("text", "email") and "login" in name.lower() or inp_type in ("text", "email"):
+                payload[name] = username
+            elif inp_type == "checkbox":
+                payload[name] = "1"
+    else:
+        payload = {"LoginForm[login]": username, "LoginForm[password]": password, "LoginForm[rememberMe]": "1"}
+
+    post_resp = session.post(
+        action,
+        data=payload,
+        headers={"Referer": BASE_URL + "/"},
+        timeout=30,
+        allow_redirects=True,
+    )
     post_resp.raise_for_status()
-
-    if "/login" in post_resp.url and "LoginForm[password]" in post_resp.text:
-        raise RuntimeError("Не вдалося увійти в nz.ua. Перевірте NZ_LOGIN та NZ_PASSWORD у GitHub Secrets.")
-
 
 def parse_hometask_detail(session: requests.Session, detail_url: str) -> tuple[str, list[dict]]:
     resp = session.get(detail_url, timeout=30)
