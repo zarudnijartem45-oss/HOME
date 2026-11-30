@@ -89,23 +89,34 @@ def main() -> int:
 
         page.goto(BASE_URL + "/", wait_until="domcontentloaded", timeout=45000)
 
-        # Open login modal if password field is hidden
-        pwd_loc = page.locator('input[type="password"]').first
-        if not pwd_loc.is_visible():
-            login_btn = page.locator("text=Увійти").first
-            if login_btn.count() > 0:
-                login_btn.click()
-                page.wait_for_timeout(800)
+        # Відкриваємо модальне вікно входу
+        pwd_loc = page.locator('input[type="password"]:visible').first
+        if pwd_loc.count() == 0:
+            for sel in ['a:has-text("Увійти")', 'button:has-text("Увійти")', 'text=Увійти до кабінету']:
+                btn = page.locator(sel).first
+                if btn.count() > 0 and btn.is_visible():
+                    btn.click()
+                    page.wait_for_timeout(1000)
+                    break
 
-        login_input = page.locator('input[name*="login"], input[name*="Login"], input[type="text"]').first
+        pwd_loc = page.locator('input[type="password"]:visible').first
+        if pwd_loc.count() == 0:
+            print(f"DEBUG: форма входу не відкрилась. URL={page.url}, title={page.title()}", file=sys.stderr)
+            browser.close()
+            return 1
+
+        login_form = pwd_loc.locator("xpath=ancestor::form").first
+        login_input = login_form.locator('input:not([type="hidden"]):not([type="password"]):not([type="checkbox"]):not([type="submit"])').first
         login_input.fill(username)
         pwd_loc.fill(password)
 
-        submit_btn = pwd_loc.locator("xpath=ancestor::form//button[@type='submit'] | ancestor::form//input[@type='submit']").first
+        submit_btn = login_form.locator('button[type="submit"], input[type="submit"], button:has-text("Увійти")').first
         if submit_btn.count() > 0:
             submit_btn.click()
         else:
             pwd_loc.press("Enter")
+
+        page.wait_for_load_state("networkidle", timeout=30000)
 
         page.wait_for_load_state("networkidle", timeout=30000)
         page.goto(DIARY_URL, wait_until="networkidle", timeout=45000)
