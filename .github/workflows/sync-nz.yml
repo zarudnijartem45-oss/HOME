@@ -1,4 +1,4 @@
-name: .github/workflows/ Sync NZ.UA Homework
+name: Sync NZ.UA Homework
 
 on:
   schedule:
